@@ -1,0 +1,143 @@
+{
+  "experiment": "Initial TEXTRON baseline on three official annotated Devanagari pages",
+  "dataset": {
+    "dataset": "badrivishalk/TEXTRON_INDIC_DATASETS",
+    "revision": "e62c7e5b264b021ab74be0e31c34e8241d80ea81",
+    "selection": "first three image filenames in lexical order, fixed before inference",
+    "samples": [
+      {
+        "image_name": "0001.jpg",
+        "files": [
+          {
+            "path": "data/eurekalab/textron-devanagari-3/images/0001.jpg",
+            "source": "https://huggingface.co/datasets/badrivishalk/TEXTRON_INDIC_DATASETS/resolve/e62c7e5b264b021ab74be0e31c34e8241d80ea81/TEXTRON_INDIC_DATASETS/Handwritten/PhDIndic11_Devanagari/images/0001.jpg",
+            "bytes": 362520,
+            "sha256": "12d8e4c5e03380490cd52c47950fc244dd8caad0d155b129b9fb0657cc1abc8d"
+          },
+          {
+            "path": "data/eurekalab/textron-devanagari-3/txt/0001.txt",
+            "source": "https://huggingface.co/datasets/badrivishalk/TEXTRON_INDIC_DATASETS/resolve/e62c7e5b264b021ab74be0e31c34e8241d80ea81/TEXTRON_INDIC_DATASETS/Handwritten/PhDIndic11_Devanagari/txt/0001.txt",
+            "bytes": 2592,
+            "sha256": "e8f3d64ead7dc6951e438e975703dddd109ae95febe644945acf05b80f683ffe"
+          }
+        ]
+      },
+      {
+        "image_name": "0002.jpg",
+        "files": [
+          {
+            "path": "data/eurekalab/textron-devanagari-3/images/0002.jpg",
+            "source": "https://huggingface.co/datasets/badrivishalk/TEXTRON_INDIC_DATASETS/resolve/e62c7e5b264b021ab74be0e31c34e8241d80ea81/TEXTRON_INDIC_DATASETS/Handwritten/PhDIndic11_Devanagari/images/0002.jpg",
+            "bytes": 271587,
+            "sha256": "59fe6161c4d57a6bdc7732495dffcdcf82bbb501ab3cb6edfaf34c7b4e8fee2d"
+          },
+          {
+            "path": "data/eurekalab/textron-devanagari-3/txt/0002.txt",
+            "source": "https://huggingface.co/datasets/badrivishalk/TEXTRON_INDIC_DATASETS/resolve/e62c7e5b264b021ab74be0e31c34e8241d80ea81/TEXTRON_INDIC_DATASETS/Handwritten/PhDIndic11_Devanagari/txt/0002.txt",
+            "bytes": 2893,
+            "sha256": "db4ca10009b99647cb6fa3ae5c21cf1a32a2002c0a43472a68a95d637ff884d2"
+          }
+        ]
+      },
+      {
+        "image_name": "0003.jpg",
+        "files": [
+          {
+            "path": "data/eurekalab/textron-devanagari-3/images/0003.jpg",
+            "source": "https://huggingface.co/datasets/badrivishalk/TEXTRON_INDIC_DATASETS/resolve/e62c7e5b264b021ab74be0e31c34e8241d80ea81/TEXTRON_INDIC_DATASETS/Handwritten/PhDIndic11_Devanagari/images/0003.jpg",
+            "bytes": 218859,
+            "sha256": "21c7c973de7c0d765882af7102a7acef45f45f25d99f56ee66116c013c5a8cb4"
+          },
+          {
+            "path": "data/eurekalab/textron-devanagari-3/txt/0003.txt",
+            "source": "https://huggingface.co/datasets/badrivishalk/TEXTRON_INDIC_DATASETS/resolve/e62c7e5b264b021ab74be0e31c34e8241d80ea81/TEXTRON_INDIC_DATASETS/Handwritten/PhDIndic11_Devanagari/txt/0003.txt",
+            "bytes": 2012,
+            "sha256": "ee5f45afc1fa117d743bc609723e984143f57fe5f7433b641acd25473d42345b"
+          }
+        ]
+      }
+    ]
+  },
+  "metrics": {
+    "tp": 347,
+    "fp": 42,
+    "fn": 26,
+    "precision": 0.8920308483290489,
+    "recall": 0.9302949061662198,
+    "f1": 0.910761154855643,
+    "images": 3,
+    "iou_threshold": 0.5,
+    "box_format": "xywh",
+    "class": "text",
+    "matcher": "repository Pascal VOC; stable descending confidence; input row order for ties",
+    "coordinate_convention": "reference evaluator inclusive endpoints",
+    "zero_denominator_policy": "0.0 for independently annotated empty cases"
+  },
+  "duration_seconds": 120.15070125000784,
+  "configuration": {
+    "WIDTH_THRESHOLD": 0.9,
+    "HEIGHT_THRESHOLD": 0.7,
+    "CONTOUR_THICKNESS": 5,
+    "SEGMENT_THICKNESS": 5,
+    "LUMINOSITY": 1.0,
+    "lab_funcs": [
+      "DOCTR_LABEL",
+      "DOCTR_LABEL_REVERSE",
+      "TESSERACT_LABEL",
+      "TESSERACT_LABEL_REVERSE",
+      "CONTOUR_LABEL",
+      "CONTOUR_LABEL_REVERSE",
+      "SEGMENTATION_LABEL",
+      "SEGMENTATION_LABEL_REVERSE"
+    ],
+    "QUALITY_GUIDE": [
+      0.9,
+      0.95,
+      0.75,
+      0.95,
+      0.85,
+      0.95,
+      0.85,
+      0.95
+    ],
+    "device": "cpu",
+    "seed": 0,
+    "det_arch": "db_resnet50",
+    "reco_arch": "crnn_vgg16_bn",
+    "analyze_lfs": false
+  },
+  "cage_params": {
+    "sha256": "6a64d6eb9a82e18a1127df5e37e034703a796b85d7993df211cda33a718cffe7",
+    "source": "https://github.com/IITB-LEAP-OCR/TEXTRON/releases/download/parameters/SAP_8LF_params.pkl"
+  },
+  "model_info": {
+    "device": "cpu",
+    "det_arch": "db_resnet50",
+    "reco_arch": "crnn_vgg16_bn",
+    "weight_sources": {
+      "detector": "https://doctr-static.mindee.com/models?id=v0.7.0/db_resnet50-79bd7d70.pt&src=0",
+      "recognizer": "https://doctr-static.mindee.com/models?id=v0.12.0/crnn_vgg16_bn-0417f351.pt&src=0"
+    }
+  },
+  "packages": {
+    "torch": "2.14.0",
+    "torchvision": "0.29.0",
+    "numpy": "1.26.4",
+    "pandas": "3.0.5",
+    "scipy": "1.17.1",
+    "scikit-image": "0.26.0",
+    "opencv-python": "4.11.0.86",
+    "python-doctr": "1.1.0",
+    "pytesseract": "0.3.13",
+    "scikit-learn": "1.9.0"
+  },
+  "source_commit": "0a5a7969e7a04b74ef31f4ea6d9ac956f57a5785",
+  "scope": "Three pages fixed before inference; no parameter tuning. Does not reproduce the full paper benchmark.",
+  "spear": {
+    "tested_local_commit": "c3c9ea36ad18f5fd8c823fe6d3d887db952589eb",
+    "published_commit": "918e1bb5958a73a03b841a2a33929c86c72be377",
+    "runtime_source_tree": "5e749a7b0343f38fddfa3be49d3742da52f5353b",
+    "runtime_source_identical": true,
+    "upstream": "https://github.com/decile-team/spear"
+  }
+}
