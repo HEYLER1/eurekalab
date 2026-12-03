@@ -1,0 +1,102 @@
+{
+  "verification_date": "2026-12-03",
+  "platform": {
+    "os": "macOS",
+    "version": "26.4",
+    "architecture": "arm64",
+    "device": "cpu",
+    "python": "3.11.15"
+  },
+  "tested_source": {
+    "local_commit": "ef4bc8317989dea2d96aba72e04502bf6b5a60ad",
+    "tree": "a7e63b098d30de8ee569885a04e11b4b288e010b",
+    "independent_source_tree_equal": true,
+    "base_archive_revision": "29b055cbfca8cc3ee5d5a9092dc84283918ddf40",
+    "spear_revision": "918e1bb5958a73a03b841a2a33929c86c72be377",
+    "spear_runtime_python_files_downloaded_and_git_blob_verified": 28
+  },
+  "installation": {
+    "python_lock": "requirements/macos-arm64-py311.txt",
+    "native_lock": "requirements/native-macos-arm64.explicit.txt",
+    "python_distributions": 56,
+    "native_packages": 34,
+    "tesseract": "5.5.3",
+    "leptonica": "1.87.0",
+    "package_hashes_required": true,
+    "native_installation": "independent prefix; copies from cached public conda distributions",
+    "transport_notes": [
+      "Git HTTPS clones failed with connection resets; downloaded the fixed public GitHub source archive instead.",
+      "Downloaded only the 28 SPEAR Python runtime files needed for this baseline, verifying their Git blob hashes at the pinned revision.",
+      "Large model and PyTorch transfers were reconstructed from validated HTTP byte ranges and checked against complete SHA-256 values.",
+      "The revised public asset preparer then downloaded all nine assets independently in another empty directory."
+    ]
+  },
+  "isolation": {
+    "original_environment_on_sys_path": false,
+    "package_locations": {
+      "torch": ".venv/lib/python3.11/site-packages/torch/__init__.py",
+      "torchvision": ".venv/lib/python3.11/site-packages/torchvision/__init__.py",
+      "doctr": ".venv/lib/python3.11/site-packages/doctr/__init__.py",
+      "numpy": ".venv/lib/python3.11/site-packages/numpy/__init__.py",
+      "pandas": ".venv/lib/python3.11/site-packages/pandas/__init__.py",
+      "scipy": ".venv/lib/python3.11/site-packages/scipy/__init__.py",
+      "skimage": ".venv/lib/python3.11/site-packages/skimage/__init__.py",
+      "cv2": ".venv/lib/python3.11/site-packages/cv2/__init__.py",
+      "PIL": ".venv/lib/python3.11/site-packages/PIL/__init__.py",
+      "sklearn": ".venv/lib/python3.11/site-packages/sklearn/__init__.py",
+      "pytesseract": ".venv/lib/python3.11/site-packages/pytesseract/__init__.py"
+    },
+    "tesseract_binary": ".venv/native/bin/tesseract"
+  },
+  "unit_tests": {
+    "command": ".venv/bin/python -m unittest discover -s tests -v",
+    "passed": 43,
+    "failed": 0,
+    "clean_environment": true
+  },
+  "benchmark": {
+    "run_id": "clean-devanagari-three",
+    "status": "completed",
+    "duration_seconds": 159.36189195798943,
+    "metrics": {
+      "tp": 347,
+      "fp": 42,
+      "fn": 26,
+      "precision": 0.8920308483290489,
+      "recall": 0.9302949061662198,
+      "f1": 0.910761154855643,
+      "images": 3,
+      "iou_threshold": 0.5,
+      "box_format": "xywh",
+      "class": "text",
+      "matcher": "repository Pascal VOC; stable descending confidence; input row order for ties",
+      "coordinate_convention": "reference evaluator inclusive endpoints",
+      "zero_denominator_policy": "0.0 for independently annotated empty cases"
+    },
+    "identical_reference_metrics": true,
+    "predictions": [
+      {
+        "image": "0001.png",
+        "boxes": 129,
+        "sha256": "51614c4240a7a32c1399903b011db0d028a2b43eea6e5e21578cc6853c3ddf7e"
+      },
+      {
+        "image": "0002.png",
+        "boxes": 153,
+        "sha256": "499f986c6f9f2e084baecdd556a3492b77bcb0a8a361a6e2f9033ff7ffdd9fa1"
+      },
+      {
+        "image": "0003.png",
+        "boxes": 107,
+        "sha256": "11eefb3c86bf9cc08009b05b49559197bf37f2f0866211255fd35ba7c8f66af6"
+      }
+    ],
+    "all_prediction_bytes_match_reference": true
+  },
+  "limits": [
+    "Only these three fixed pages, CPU, macOS ARM64 and the pinned environment were verified.",
+    "The Git clone transport could not be verified on this network.",
+    "The guide tracks the default branch; this report records the exact tested local source commit and Git tree.",
+    "This verifies a detector baseline; autonomous hypothesis generation is not implemented."
+  ]
+}

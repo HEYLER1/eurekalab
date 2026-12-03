@@ -59,6 +59,10 @@ están en [el manifiesto](benchmarks/devanagari-three.json). Las imágenes y GT
 se fijan a una revisión del dataset; todos los pesos se verifican con su hash
 completo antes de publicarlos en la carpeta de destino.
 
+Los pesos grandes se recuperan mediante solicitudes HTTP de hasta 4 MiB al
+espejo oficial de docTR en GitHub. Cada respuesta debe corresponder al rango
+pedido; el archivo completo todavía debe superar la comprobación SHA-256.
+
 La preparación se puede repetir: comprueba los archivos existentes y evita
 volver a descargarlos. Si uno tiene bytes distintos, se detiene y conserva ese
 archivo. Una descarga incompleta no se presenta como un archivo terminado.
@@ -95,3 +99,26 @@ La igualdad de tres páginas comprueba la repetición de esta configuración en
 esta plataforma. No reproduce todo el artículo ni mide la capacidad de un
 agente autónomo: la generación y evaluación de hipótesis sigue siendo una fase
 posterior. Véase [el protocolo del baseline](baseline.md).
+
+## Verificación observada el 3 de diciembre de 2026
+
+Se preparó una copia independiente en macOS 26.4 ARM64, con un entorno Python
+nuevo y Tesseract en su propio prefijo. Las **43 pruebas pasaron** y el benchmark
+repitió **TP 347, FP 42, FN 26, F1 91,08 %**. Los tres archivos de predicciones
+coincidieron byte a byte con la referencia. Las bibliotecas se importaron desde
+el entorno nuevo; el entorno original no estuvo en su ruta de importación.
+
+La red interrumpió los intentos de `git clone` y algunas transferencias grandes.
+Por ello se obtuvo el archivo oficial de la revisión pública del proyecto y los
+28 módulos Python necesarios de SPEAR, verificados contra sus hashes Git. El
+árbol de archivos de la copia coincidió exactamente con el código probado. La
+rueda oficial de PyTorch se recuperó por rangos, se comprobó su hash del bloqueo
+y se instaló antes de sincronizar las dependencias restantes. Para Tesseract se
+instalaron copias independientes desde distribuciones públicas ya almacenadas.
+Estas alternativas validan el contenido y el entorno; el transporte de Git
+queda sin verificar en esta red.
+
+El preparador corregido también descargó y verificó los nueve archivos desde
+cero en una segunda carpeta vacía. El [informe público de verificación](benchmarks/clean-install-macos-arm64.json)
+registra plataforma, código probado, aislamiento, métricas y hashes, sin rutas
+personales ni documentos privados.
