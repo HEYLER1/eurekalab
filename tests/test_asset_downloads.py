@@ -88,3 +88,60 @@ class AssetDownloadTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 prepare_asset(self.root, dict(self.asset, source='http://example.org/a'))
             download.assert_not_called()
+
+    def test_parent_swap_cannot_publish_or_delete_in_external_directory(self):
+        for payload in [self.payload, b'corrupt']:
+            with self.subTest(payload=payload), tempfile.TemporaryDirectory() as project, tempfile.TemporaryDirectory() as outside:
+                root = Path(project)
+                parent = root / 'data'
+                external = Path(outside)
+                foreign = []
+                def response(*args, **kwargs):
+                    temp_name = next(parent.glob('.download-*.part')).name
+                    parent.rename(root / 'original-data')
+                    parent.symlink_to(external, target_is_directory=True)
+                    sentinel = external / temp_name
+                    sentinel.write_bytes(b'foreign file')
+                    foreign.append(sentinel)
+                    return io.BytesIO(payload)
+                with patch('urllib.request.urlopen', side_effect=response):
+                    with self.assertRaises(ValueError):
+                        prepare_asset(root, self.asset)
+                self.assertEqual(foreign[0].read_bytes(), b'foreign file')
+                self.assertFalse((external / 'sample.bin').exists())
+                self.assertEqual(list((root / 'original-data').iterdir()), [])
+
+    def test_large_asset_is_downloaded_in_validated_http_ranges(self):
+        requests = []
+        def response(request, **kwargs):
+            requested = request.headers.get('Range') if hasattr(request, 'headers') else None
+            self.assertIsNotNone(requested, 'large downloads must request bounded ranges')
+            requests.append(requested)
+            start, end = map(int, requested.removeprefix('bytes=').split('-'))
+            result = io.BytesIO(self.payload[start:end + 1])
+            result.status = 206
+            result.headers = {'Content-Range': f'bytes {start}-{end}/{len(self.payload)}'}
+            return result
+        with patch('scripts.prepare_benchmark.DOWNLOAD_CHUNK_SIZE', 8, create=True), patch('urllib.request.urlopen', side_effect=response):
+            self.assertEqual(prepare_asset(self.root, dict(self.asset, bytes=len(self.payload))), 'downloaded')
+        self.assertEqual(requests, ['bytes=0-7', 'bytes=8-15', 'bytes=16-23'])
+        self.assertEqual((self.root / self.asset['path']).read_bytes(), self.payload)
+
+    def test_invalid_http_range_is_rejected_even_when_body_hash_matches(self):
+        result = io.BytesIO(self.payload)
+        result.status = 206
+        result.headers = {'Content-Range': 'bytes 1-24/25'}
+        with patch('scripts.prepare_benchmark.DOWNLOAD_CHUNK_SIZE', 8, create=True), patch('urllib.request.urlopen', return_value=result):
+            with self.assertRaisesRegex(ValueError, 'range'):
+                prepare_asset(self.root, dict(self.asset, bytes=len(self.payload)))
+        self.assertEqual(list((self.root / 'data').iterdir()), [])
+
+    def test_temporary_name_collision_preserves_the_other_file(self):
+        parent = self.root / 'data'
+        parent.mkdir()
+        existing = parent / '.download-collision.part'
+        existing.write_bytes(b'other operation')
+        with patch('scripts.prepare_benchmark.secrets.token_hex', return_value='collision'):
+            with self.assertRaises(FileExistsError):
+                prepare_asset(self.root, self.asset)
+        self.assertEqual(existing.read_bytes(), b'other operation')
