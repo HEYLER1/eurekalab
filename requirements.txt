@@ -1,10 +1,16 @@
-jupyter
-opencv-python
-pandas
-matplotlib
-scikit-image
-python-doctr
-python-doctr[torch]
-rapidfuzz==2.15.1
-pytesseract
-scikit-learn
+# Direct runtime versions used by the initial baseline; Python 3.11.
+# For the verified complete macOS ARM64 environment use the hashed lock below.
+torch==2.14.0
+torchvision==0.29.0
+python-doctr==1.1.0
+numpy==1.26.4
+pandas==3.0.5
+scipy==1.17.1
+scikit-learn==1.9.0
+scikit-image==0.26.0
+opencv-python==4.11.0.86
+Pillow==12.3.0
+pytesseract==0.3.13
+rapidfuzz==3.14.6
+matplotlib==3.11.1
+tqdm==4.70.0

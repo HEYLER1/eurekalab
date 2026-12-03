@@ -12,6 +12,9 @@ de parámetros sobre esas páginas. Es una prueba inicial de funcionamiento, no
 una reproducción de las cifras del artículo ni una estimación sobre todo el dataset.
 Consulta [los resultados y comandos](docs/baseline.md).
 
+Para instalar el entorno desde cero y repetir las tres páginas públicas,
+sigue [la guía de reproducción](docs/reproduce.md).
+
 Para descargar también el código de SPEAR en una copia nueva:
 
 ```bash
@@ -68,7 +71,7 @@ se calculan cuando las imágenes no tienen anotaciones de referencia.
 
 1. Install the dependencies using the following command:
 ```
-pip install -r requriements.txt
+pip install -r requirements.txt
 ```
 
 2. Update the submodules using the following command:
