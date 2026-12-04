@@ -1,214 +1,305 @@
+<div align="center">
+
 # EurekaLab
 
-Proyecto de investigación científica asistida por IA, orientado a formular y
-evaluar hipótesis mediante experimentos reproducibles en detección de texto.
+**A research framework for AI-assisted scientific discovery.**
 
-**Estado actual: MVP 0.** Ya permite ejecutar TEXTRON, conservar entradas y
-configuraciones, y evaluar detecciones contra anotaciones independientes. El
-agente LLM y la generación autónoma de hipótesis pertenecen a etapas posteriores.
+From research questions to hypotheses, controlled experiments, and reproducible evidence.
 
-Primer baseline: **F1 91,08 % en tres páginas anotadas de Devanagari**, sin ajuste
-de parámetros sobre esas páginas. Es una prueba inicial de funcionamiento, no
-una reproducción de las cifras del artículo ni una estimación sobre todo el dataset.
-Consulta [los resultados y comandos](docs/baseline.md).
+[![Status](https://img.shields.io/badge/status-MVP%200-64748b?style=flat-square)](#project-status)
+[![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
+[![Research](https://img.shields.io/badge/research-reproducible-0f766e?style=flat-square)](docs/reproduce.md)
+[![License](https://img.shields.io/badge/license-GPL--3.0-334155?style=flat-square)](LICENSE)
 
-Para instalar el entorno desde cero y repetir las tres páginas públicas,
-sigue [la guía de reproducción](docs/reproduce.md).
+[Overview](#overview) · [Benchmark](#experimental-benchmark) · [Quickstart](#quickstart) · [Architecture](#architecture) · [Roadmap](#roadmap) · [Citation](#citation)
 
-Para descargar también el código de SPEAR en una copia nueva:
+</div>
 
-```bash
-git clone --recurse-submodules https://github.com/HEYLER1/eurekalab.git
-```
+---
 
-El código base de TEXTRON mantiene su atribución y licencia original en
-[LICENSE](LICENSE). [LICENSE.repository-initial](LICENSE.repository-initial)
-conserva el archivo de licencia que existía en este repositorio antes de
-incorporar el baseline.
+## Overview
 
-## Base de investigación: TEXTRON
+**EurekaLab** is an open-source research project exploring how artificial intelligence can support the scientific process: formulating testable hypotheses, designing experiments, evaluating evidence, and documenting reproducible findings.
+
+Rather than starting with an autonomous agent that produces unverified conclusions, EurekaLab begins with a controlled experimental foundation. Its first research domain is multilingual text detection in document images, using weak supervision and the published **TEXTRON** method.
+
+The long-term goal is to integrate a research agent with an auditable execution and evaluation layer, keeping empirical evidence separate from model-generated interpretations.
+
+> [!IMPORTANT]
+> **Project status — MVP 0.** The reproducible text-detection baseline, experiment runner, evaluation, and provenance tracking are implemented. LLM-driven hypothesis generation, autonomous experiment planning, and scientific report generation are proposed capabilities, not currently available features.
+
+## Project status
+
+| Capability | Status |
+|:--|:--|
+| Isolated execution of the TEXTRON baseline | Implemented |
+| Independent ground-truth evaluation | Implemented |
+| Experiment artifacts and provenance tracking | Implemented |
+| Hash-verified public benchmark assets | Implemented |
+| Clean-environment verification on macOS ARM64 | Verified with documented setup caveats |
+| LLM-driven hypothesis generation | Planned |
+| Autonomous experiment design and iteration | Planned |
+| Evidence-grounded scientific reporting | Planned |
+
+## Experimental benchmark
+
+### Initial research domain: multilingual text detection
+
+EurekaLab uses the TEXTRON weak-supervision pipeline as its first experimental backend. The current benchmark is a deliberately small reproducibility check using three publicly available, independently annotated handwritten Devanagari pages from the authors' dataset.
 
 <div align="center">
 
-<h3 align="center">TEXTRON: Weakly Supervised Multilingual Text Detection through Data Programming</h3>
+| Precision | Recall | F1 score |
+|:---:|:---:|:---:|
+| **89.20%** | **93.03%** | **91.08%** |
 
-<p>  
+<sub>Three annotated pages · 373 reference words · IoU threshold 0.50 · CPU inference</sub>
 
-[![arXiv](https://img.shields.io/badge/arXiv-2402.09811-b31b1b.svg)](https://arxiv.org/abs/2402.09811) &nbsp;
-[![Dataset](https://img.shields.io/badge/%F0%9F%A4%97-Data-yellow)](https://huggingface.co/datasets/badrivishalk/TEXTRON_INDIC_DATASETS) &nbsp;
-[![License](https://img.shields.io/badge/License-GNU-blue)](https://opensource.org/licenses/GPL-3.0) &nbsp;
-[![GitHub](https://img.shields.io/badge/Code-GitHub-blue)](https://github.com/IITB-LEAP-OCR/TEXTRON)
-</p>
 </div>
- 
 
+```mermaid
+xychart-beta
+    title "Initial text-detection benchmark (%)"
+    x-axis [Precision, Recall, F1]
+    y-axis "Score (%)" 0 --> 100
+    bar [89.20, 93.03, 91.08]
+```
 
+| Evaluation detail | Observed value |
+|:--|--:|
+| Pages evaluated | 3 |
+| Ground-truth words | 373 |
+| Predicted bounding boxes | 389 |
+| True positives | 347 |
+| False positives | 42 |
+| False negatives | 26 |
 
-Data Programming for Text Detection in Documents using [CAGE](https://arxiv.org/abs/1911.09860). The work includes usage of CAGE from [SPEAR](https://github.com/decile-team/spear) to detect text within documents accurately, which can be used in creation of large benchmark datasets for Text detection task for any down stream tasks.
+**Evaluation protocol.** Single-class word-level bounding-box detection, Pascal VOC matching, and global precision, recall, and F1 at IoU 0.50. The three pages were selected before inference; their annotations were not used for parameter tuning. Each ground-truth box can be matched at most once.
 
-## ABSTRACT
+**Reproducibility check.** On December 3, 2026, an independent macOS ARM64 environment reproduced the reference counts and F1. All three prediction files matched byte-for-byte, and 43 tests passed. Network interruptions required alternative, hash-verified acquisition of some source and dependency files; the Git transport itself was not verified in that environment.
 
-Several recent deep learning (DL) based techniques perform considerably well on image-based multilingual text detection. However, their performance relies heavily on the availability and quality of training data. There are numerous types of page-level document images consisting of information in several modalities, languages, fonts, and layouts. This makes text detection a challenging problem in the field of computer vision (CV), especially for low-resource or handwritten languages. Furthermore, there is a scarcity of word-level labeled data for text detection, especially for multilingual settings and Indian scripts that incorporate both printed and handwritten text. Conventionally, Indian script text detection requires training a DL model on plenty of labeled data, but to the best of our knowledge, no relevant datasets are available. Manual annotation of such data requires a lot of time, effort, and expertise. In order to solve this problem, we propose \Textron, a {\em Data Programming-based approach}, where users can plug various text detection methods into a weak supervision-based learning framework. One can view this approach to multilingual text detection as an ensemble of different CV-based techniques and DL approaches. **TEXTRON** can leverage the predictions of DL models pre-trained on a significant amount of language data in conjunction with CV-based methods to improve text detection in other languages. We demonstrate that **TEXTRON** can improve the detection performance for documents written in Indian languages, despite the absence of corresponding labeled data. Further, through extensive experimentation, we show improvement brought about by our approach over the current State-of-the-art (SOTA) models, especially for handwritten Devanagari text.
+> [!NOTE]
+> This is a preliminary reproducibility benchmark, not a full-dataset evaluation, a reproduction of the original paper's reported results, or evidence of improvement over TEXTRON. Text detection is evaluated here; character recognition accuracy and autonomous research performance are not measured.
 
+**Evidence:** [Baseline protocol](docs/baseline.md) · [Benchmark manifest](docs/benchmarks/devanagari-three.json) · [Clean-install verification](docs/benchmarks/clean-install-macos-arm64.json)
 
+## Architecture
 
-## EurekaLab: baseline reproducible
+EurekaLab separates the planned research orchestration layer from the implemented experimental backend. The dashed nodes below represent planned components; the solid nodes show the existing foundation.
 
-Este proyecto incorpora un punto de entrada para ejecutar TEXTRON con salidas
-aisladas, trazabilidad y evaluación contra anotaciones independientes:
+```mermaid
+flowchart TD
+    Q[Research question] --> H[Hypothesis generation]
+    H --> P[Experiment planning]
+    P --> R[Experiment runner]
+    R --> T[TEXTRON backend]
+    D[Public images and annotations] --> R
+    T --> E[Evaluation engine]
+    E --> A[Run artifacts and provenance]
+    A --> S[Scientific analysis and reporting]
+    S -. Hypothesis refinement .-> H
+
+    classDef planned fill:none,stroke:#94a3b8,stroke-width:1.5px,stroke-dasharray:5 4;
+    classDef implemented fill:none,stroke:#0d9488,stroke-width:2px;
+    class Q,H,P,S planned;
+    class R,T,D,E,A implemented;
+```
+
+### Experimental backend
+
+| Component | Responsibility |
+|:--|:--|
+| **TEXTRON** | Multilingual word-level text detection through weak supervision |
+| **Labeling functions** | Eight existing functions using model-based and image-processing signals |
+| **CAGE / SPEAR** | Aggregation of weak labels using the published CAGE checkpoint |
+| **docTR / Tesseract** | Existing pretrained document-analysis and OCR components |
+| **Evaluation engine** | Bounding-box matching and detection metrics against independent annotations |
+| **Experiment runner** | Isolated inputs, execution logs, configuration, hashes, and output artifacts |
+
+## Quickstart
+
+### 1. Clone the repository
 
 ```bash
-.venv/bin/python run_baseline.py --limit 1
+git clone --depth 1 --recurse-submodules --shallow-submodules https://github.com/HEYLER1/eurekalab.git
+cd eurekalab
 ```
 
-Consulta [la guía del baseline](docs/baseline.md) para los requisitos, comandos,
-resultados observados y límites de comparación con el artículo. Las métricas no
-se calculan cuando las imágenes no tienen anotaciones de referencia.
+### 2. Create the reference environment
 
-## Getting Started
+The documented reference setup uses **Apple Silicon, macOS 14+, Python 3.11.15, and CPU inference**. Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and [micromamba](https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html) before running the following commands.
 
-### Installation and Implementation
-
-1. Install the dependencies using the following command:
-```
-pip install -r requirements.txt
+```bash
+uv venv --python 3.11.15
+uv pip sync --python .venv/bin/python --require-hashes --system-certs requirements/macos-arm64-py311.txt
+micromamba create --yes --root-prefix "$PWD/.cache/mamba" --prefix "$PWD/.venv/native" --file requirements/native-macos-arm64.explicit.txt
+.venv/native/bin/tesseract --version
 ```
 
-2. Update the submodules using the following command:
+Linux, Windows, and GPU environments require separate validation. For detailed dependency and download information, see the [reproduction guide](docs/reproduce.md).
+
+### 3. Prepare benchmark assets
+
+```bash
+.venv/bin/python scripts/prepare_benchmark.py
 ```
-git submodule update --init --recursive
+
+The preparer downloads and verifies the three public images, their annotations, the official CAGE checkpoint, and two docTR model-weight files using recorded SHA-256 checksums.
+
+### 4. Run tests and reproduce the benchmark
+
+```bash
+.venv/bin/python -m unittest discover -s tests -v
+
+.venv/bin/python run_baseline.py \
+  --input-dir data/eurekalab/textron-devanagari-3/images \
+  --ground-truth-dir data/eurekalab/textron-devanagari-3/txt \
+  --params results/params/SAP_8LF_params.pkl \
+  --model-cache .cache/doctr \
+  --run-id clean-devanagari-three
 ```
 
-3. Fix issues as per the following pull-request if any: [https://github.com/decile-team/spear/pull/20](https://github.com/decile-team/spear/pull/20)
+Expected reference: **TP = 347, FP = 42, FN = 26, F1 = 91.08%**. Use a different `--run-id` for subsequent executions to preserve existing artifacts.
 
-4. Make the configurations as stated in **config.py**
-   1. Create a directory outside the main project directory, **data**, with a sub-directory **temp**
-   2. Within **temp**, create 2 sub-directories, **img** and **txt**
-       - Place your input images in the _img_ sub-directory and the corresponding ground truth labels (if available) in the _txt_ sub-directory
-            - Set the appropriate path for **INPUT_DATA_DIR** in _config.py_
-            - In case ground truth isn't available, set **GROUND_TRUTH_AVAILABLE** within config.py as `False`
-       - Choose the appropriate Labeling functions within config.py file from the **lab_funcs** list and also set the respective quality quide for CAGE
+<details>
+<summary><strong>Run on your own annotated documents</strong></summary>
 
-### For Training
+<br>
 
-1. Set the PREDS_ONLY flag to False in config.py along with the appropriate parameters as per the config.py file
-2. Run the `main.py` code to get the predictions in the _results_ folder (outside the main project directory) defined in config.py
+```bash
+.venv/bin/python run_baseline.py \
+  --input-dir /path/to/images \
+  --ground-truth-dir /path/to/annotations \
+  --params results/params/SAP_8LF_params.pkl \
+  --model-cache .cache/doctr \
+  --run-id custom-experiment
+```
 
-### For Inference
+Each image must have a corresponding annotation file with the same base name. Each annotation row contains `text x y width height` in absolute pixel coordinates. Without ground truth, the runner can produce detections but does not report evaluation metrics. See [the baseline protocol](docs/baseline.md) for input conventions.
 
-1. Download the pickle file for LF parameters from [here](https://github.com/IITB-LEAP-OCR/TEXTRON/releases/tag/parameters) and add it in the directory as per the config.py file
-2. Run the `main.py` code to get the predictions in the _results_ folder (outside the main project directory) defined in config.py
+</details>
 
-### For Very Fast Inference
+## Reproducible by design
 
-1. Run the `fast_inference.py` code to get the predictions in the _results_ folder (outside the main project directory) defined in config.py
-2. It uses cage-predictions mapping with the existing CAGE model to generate predictions for the input image without internally using weak-supervision to aggregate weak labels
+Experiments are stored in `results/baseline/<run-id>/`. Existing run IDs are rejected rather than overwritten. Each run produces an auditable record of its inputs, configuration, model provenance, predictions, and metrics when ground truth is available.
 
+```text
+results/baseline/<run-id>/
+├── run.json                  # Configuration, hashes, metrics, and status
+├── inference.log             # Execution log and errors
+├── model_info.json            # Model architecture and device information
+├── input/                    # Copies of the experiment inputs
+├── params/
+│   └── cage.pkl              # CAGE checkpoint used in the run
+└── output/
+    ├── txt/devanagari/       # Word-level bounding boxes
+    ├── predictions/devanagari/ # Visualized detections
+    └── coco_output.json      # COCO-format bounding boxes
+```
 
-## Methodology
+> The output folder name `devanagari` is inherited from the reference configuration and does not identify the language of arbitrary input documents.
 
-1. Passing images to the CAGE model, which has several labeling functions which generate weak labels of pixel level information of Image data describing Textual or Non-textual information of the corresponding pixel
-2. Usage of effective post processing steps to generate bounding boxes for the corresponding detected word level text
-3. This method can be applied to documents of various settings and provides SOTA and near to SOTA results
-4. Labeling functions could be used as a plug and play model to analyze results of different configurations
+EurekaLab records public benchmark provenance without committing private input documents or generated model files. This foundation is intended to support future controlled comparisons and automated experiments.
 
+## Repository layout
 
-## Labeling Functions
+```text
+eurekalab/
+├── docs/                   # Research protocol and reproducibility documentation
+│   ├── baseline.md
+│   ├── reproduce.md
+│   └── benchmarks/         # Public manifests and verification reports
+├── metrics/                # Reference evaluation implementation
+├── requirements/           # Reference-platform dependency locks
+├── scripts/                # Public benchmark preparation
+├── spear/                  # Pinned upstream SPEAR submodule
+├── src/                    # Baseline orchestration and detection pipeline
+├── tests/                  # Automated test suite
+├── utilities/              # Research and data-processing notebooks
+├── run_baseline.py          # EurekaLab reproducible execution entry point
+├── main.py                 # Original detection pipeline entry point
+├── fast_inference.py       # Original fast-inference entry point
+└── LICENSE
+```
 
-- Pretrained Models based Labelling Functions
-- 1. DocTR 
-- Image Processing based Labelling Functions
-- 1. Convex hull Labeling Function
-- 2. Edges based Labeling Function
-- 3. Contour based Labeling Function
-- 4. Segmentation based Labeling Function
-- 5. Mask Region based Labeling Function
-- 6. Tesseract Model for Text Detection
+## Roadmap
 
-## Datasets
+| Milestone | Research objective | Status |
+|:--|:--|:--|
+| **MVP 0 · Experimental foundation** | Reproducible baseline, metrics, provenance, and a pinned reference environment | Implemented |
+| **MVP 1 · Research engine** | Integrate an LLM and structured, falsifiable hypothesis generation | Planned |
+| **MVP 2 · Experiment orchestration** | Controlled parameter sweeps, experiment scheduling, and baseline comparisons | Planned |
+| **MVP 3 · Scientific reasoning** | Evidence-grounded interpretation, error analysis, and hypothesis refinement | Planned |
+| **MVP 4 · Research workflow** | Human-supervised end-to-end research and reproducible scientific reports | Planned |
 
+Future stages will require broader held-out evaluation, clear baselines, documented controls, and explicit checks against unsupported conclusions. The roadmap describes research goals, not release commitments.
 
-The Datasets could be found at this [link](https://iitbacin-my.sharepoint.com/:f:/g/personal/22m2119_iitb_ac_in/EghqK7T05VdEhQhxAFz9wDAB51FTKm8VDJStPL3ZxoXpQw?e=lVQXeu)
+## Documentation
 
-Alternatively, Data has been made available at Huggingface [link](https://huggingface.co/datasets/badrivishalk/TEXTRON_INDIC_DATASETS)
+| Resource | Description |
+|:--|:--|
+| [Baseline protocol](docs/baseline.md) | Implementation, execution records, metrics, parameters, and scientific limitations |
+| [Reproduction guide](docs/reproduce.md) | Reference environment, benchmark downloads, tests, and reproduction commands |
+| [Benchmark manifest](docs/benchmarks/devanagari-three.json) | Public benchmark data and provenance |
+| [Clean-install verification](docs/benchmarks/clean-install-macos-arm64.json) | Independent environment verification and observed results |
 
+## Research foundations
 
-## Results
+EurekaLab builds on the original research and software of the following projects. Their scientific contributions belong to their respective authors.
 
-|**Class** | **Coverage%** | **DBNet Model** |**Textron3LF** |**Textron4LF** |
-| :---:   | :---: | :---: | :---:   | :---: |
-Date       | 00.02\%    | 33.34     | **100.00** | **66.67**|
-Author     | 00.08\%    | 76.40     | 75.79      | **77.78**|
-Title      | 00.13\%    | **77.94** | 26.29      | 58.54|
-Section    | 00.79\%    | 57.08     | **61.30**  | **66.13**|
-List       | 00.86\%    | 52.37     | **66.95**  | **62.02**|
-Abstract   | 01.34\%    | 51.54     | **76.87**  | **69.52**|
-Footer     | 01.57\%    | 54.67     | **72.10**  | **67.64**|
-Caption    | 02.38\%    | 42.25     | **67.65**  | **57.34**|
-Table      | 04.83\%    | 22.99     | **28.48**  | 21.03|
-Equation   | 07.59\%    | 2.86      | **18.31**  | **11.71**|
-Reference  | 10.09\%    | 48.10     | **68.45**  | **65.27**|
-Paragraph  | 70.31\%    | 49.98     | **68.36**  | **63.68**|
-Overall    | 100.00\%   | 46.24   | **63.38** | **58.91**|
+| Resource | Role |
+|:--|:--|
+| [TEXTRON — WACV 2024](https://arxiv.org/abs/2402.09811) | Weakly supervised multilingual text detection through data programming |
+| [TEXTRON source code](https://github.com/IITB-LEAP-OCR/TEXTRON) | Original detection pipeline and labeling functions |
+| [TEXTRON Indic datasets](https://huggingface.co/datasets/badrivishalk/TEXTRON_INDIC_DATASETS) | Public benchmark images and annotations |
+| [CAGE](https://arxiv.org/abs/1911.09860) · [SPEAR](https://github.com/decile-team/spear) | Weak-supervision framework and label aggregation |
+| [docTR](https://github.com/mindee/doctr) · [Tesseract](https://github.com/tesseract-ocr/tesseract) | Pretrained document-analysis and OCR components |
+| [DocBank](https://github.com/doc-analysis/DocBank) · [scikit-image](https://scikit-image.org/) | Reference research data and image-processing tooling |
 
-Textron results on classwise data of Docbank for 100 test images
-
-| Threshold | P | R | F1        | P              | R              | F1             | P              | R              | F1             |
-| :---:   | :---: | :---: | :---:   | :---: | :---: | :---:   | :---: | :---: | :---: |
-| 0.5 | 40.49 | 74.03  | 52.35  | **90.49** | 80.00          | 84.92          | 87.23          | **84.46** | **85.82** |
-| 0.6 | 29.63 | 54.16  | 38.30  | 76.45          | 67.59          | 71.75          | **79.97** | **77.43** | **78.68** |
-| 0.7 | 13.21 | 24.15  | 17.08  | 43.56          | 49.27          | 46.24          | **64.42** | **62.38** | **63.38** |
-| 0.8 | 04.62 | 08.44  | 05.97  | 18.82          | 16.64          | 17.67          | **33.63** | **32.56** | **33.09** |
-| 0.9 | 00.36 | 00.65  | 00.46  | 03.11          | 02.75          | 02.92          | **33.63** | **32.56** | **33.09** |
-
-TEXTRON yields a better overall performance and also shows significant improvement in detecting classes like equations and footers as compared to DBNet
-
-## References
-
-1. [SPEAR](https://github.com/decile-team/spear)
-2. [Scikit-Image](https://scikit-image.org/)
-3. [Docbank dataset](https://github.com/doc-analysis/DocBank)
-4. [DocTR](https://github.com/mindee/doctr)
-
-
-## License
-
-The work has been licensed by GNU license
-
-## Acknowledgements
-
-1. We wish to Acknowledge IITB annotators for annotating the Text Detection dataset to perform our experiments.
-2. We acknowledge the support of a grant from IRCC, IIT Bombay, and MEITY, Government of India, through the National Language Translation Mission-Bhashini project.
-
-## Authors Contact Information
-
-1. Badri Vishal Kasuba
-2. Dhruv Kudale
-
-## Questions or Issues
-
-we conclude with opening doors to more innovative contributions bringing about seamless multilingual text detection. Thank you for your interest in our research paper!
-
+The original TEXTRON work was developed by researchers associated with IIT Bombay. We acknowledge the paper's authors, the dataset annotators, and the upstream funding and research contributions described in the original publication.
 
 ## Citation
 
-If you use this paper or the accompanying code/data in your research, please cite it as:
+If your research uses the TEXTRON method, its code, or its associated datasets, please cite the original paper:
 
-```
-@InProceedings{TEXTRON,
-    author    = {Dhruv Kudale and Badri Vishal Kasuba and Venkatapathy Subramanian and Parag Chaudhuri and Ganesh Ramakrishnan},
-    title     = {TEXTRON: Weakly Supervised Multilingual Text Detection Through Data Programming},
-    booktitle = {Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},
-    month     = {January},
-    year      = {2024},
-    pages     = {2871-2880},
-    url       = {https://arxiv.org/abs/2402.09811}
+```bibtex
+@inproceedings{Kudale2024TEXTRON,
+  author    = {Dhruv Kudale and Badri Vishal Kasuba and
+               Venkatapathy Subramanian and Parag Chaudhuri and
+               Ganesh Ramakrishnan},
+  title     = {TEXTRON: Weakly Supervised Multilingual Text Detection
+               Through Data Programming},
+  booktitle = {Proceedings of the IEEE/CVF Winter Conference on
+               Applications of Computer Vision (WACV)},
+  year      = {2024},
+  month     = {January},
+  pages     = {2871--2880},
+  url       = {https://arxiv.org/abs/2402.09811}
 }
 ```
 
+When referencing EurekaLab-specific experiments, link to this repository, identify the commit used, and include the corresponding benchmark manifest and run ID where available. EurekaLab does not yet have an independently published research paper.
 
+## Contributing
 
+Contributions are welcome, especially in reproducible experimentation, benchmark coverage, evaluation methodology, and research tooling.
 
+When reporting an issue or proposing an experiment, include the commit, environment, commands, configuration, observed behavior, and relevant logs. Avoid attaching private documents or credentials.
 
+[Open an issue](https://github.com/HEYLER1/eurekalab/issues/new) · [View pull requests](https://github.com/HEYLER1/eurekalab/pulls)
 
+## License
 
+The repository is distributed under the [GNU General Public License v3.0](LICENSE). The original TEXTRON attribution and license are retained; the prior repository license file is preserved in [LICENSE.repository-initial](LICENSE.repository-initial). Upstream datasets, model weights, and dependencies remain subject to their respective terms.
+
+---
+
+<div align="center">
+
+**EurekaLab**
+
+*Scientific discovery begins with evidence.*
+
+[Source code](https://github.com/HEYLER1/eurekalab) · [Research documentation](docs/) · [Issues](https://github.com/HEYLER1/eurekalab/issues)
+
+</div>
