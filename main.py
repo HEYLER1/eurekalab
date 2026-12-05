@@ -6,6 +6,7 @@ from PIL import Image
 from tqdm import tqdm
 
 import json
+from time import perf_counter
 import random
 import pandas as pd
 import torch
@@ -374,11 +375,27 @@ def run():
     
     ### Predictions on Test
     test_data = sorted(test_data)
+    table = None
+    if os.environ.get('TEXTRON_FUSION', 'reference') == 'patterns':
+        from src.pattern_fusion import build_pattern_table, fuse_patterns
+        if not PRED_ONLY:
+            raise ValueError('Pattern fusion requires prediction mode')
+        table = build_pattern_table(PARAMS_FILE, TEXT_CLASSES_FILE, QUALITY_GUIDE, lab_funcs)
     for img_file in tqdm(test_data):
         if not (os.path.exists(RESULTS_DIR + img_file)):
+            start = perf_counter()
             lf = Labeling(imgfile=img_file, model=MODEL)
-            cage(img_file, lf.pixels, only_pred=PRED_ONLY)
+            signals_ready = perf_counter()
+            if table is None:
+                cage(img_file, lf.pixels, only_pred=PRED_ONLY)
+            else:
+                mask = fuse_patterns(table, lf.DOCTR, lf.TESSERACT, lf.CONTOUR, lf.SEGMENTATION)
+                Image.fromarray(mask).save(Path(RESULTS_DIR) / img_file)
+            fusion_ready = perf_counter()
             get_bboxes(img_file)
+            print(json.dumps(dict(page=img_file, signals_seconds=signals_ready-start,
+                                  fusion_seconds=fusion_ready-signals_ready,
+                                  boxes_seconds=perf_counter()-fusion_ready)), flush=True)
     
     coco_conversion()
     # Independent word-box evaluation is performed by run_baseline.py, only with GT.

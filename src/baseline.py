@@ -198,6 +198,7 @@ def run_baseline(argv=None):
     parser.add_argument('--run-id', default=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ-') + uuid.uuid4().hex[:8])
     parser.add_argument('--model-cache', type=Path, default=ROOT / '.cache/doctr')
     parser.add_argument('--analyze-lfs', action='store_true', help='Análisis adicional; no cambia las detecciones')
+    parser.add_argument('--fusion', choices=['reference', 'patterns'], default='reference')
     args = parser.parse_args(argv)
     try:
         run_dir, record = prepare_run(args.input_dir, args.params, args.output_root,
@@ -209,7 +210,7 @@ def run_baseline(argv=None):
     try:
         config = _configuration()
         config.update(device='cpu', seed=0, det_arch='db_resnet50', reco_arch='crnn_vgg16_bn',
-                      analyze_lfs=args.analyze_lfs)
+                      analyze_lfs=args.analyze_lfs, fusion=args.fusion)
         record.update(status='running', configuration=config, environment=_source_metadata())
         _save_record(run_dir, record)
         env = os.environ.copy()
@@ -217,7 +218,7 @@ def run_baseline(argv=None):
         env.update(TEXTRON_INPUT_DATA_DIR=str(run_dir / 'input'),
                    TEXTRON_RESULTS_DATA_DIR=str(run_dir / 'output'),
                    TEXTRON_PARAMS_FILE=str(run_dir / 'params/cage.pkl'),
-                   TEXTRON_ANALYZE_LFS='1' if args.analyze_lfs else '0',
+                   TEXTRON_FUSION=args.fusion, TEXTRON_ANALYZE_LFS='1' if args.analyze_lfs else '0',
                    TEXTRON_GROUND_TRUTH_AVAILABLE='0', TEXTRON_DEVICE='cpu',
                    CUDA_VISIBLE_DEVICES='',
                    DOCTR_CACHE_DIR=str(args.model_cache.resolve()),

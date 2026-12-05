@@ -1,0 +1,82 @@
+{
+  "results": [
+    {
+      "sample": "Desarrollo",
+      "pages": [
+        "0001.png",
+        "0002.png",
+        "0003.png"
+      ],
+      "reference_seconds": 124.22913491696818,
+      "patterns_seconds": 39.05615974997636,
+      "f1_050": 0.910761154855643,
+      "f1_075": 0.7007874015748031,
+      "boxes": [
+        129,
+        153,
+        107
+      ],
+      "box_sha256": [
+        "51614c4240a7a32c1399903b011db0d028a2b43eea6e5e21578cc6853c3ddf7e",
+        "499f986c6f9f2e084baecdd556a3492b77bcb0a8a361a6e2f9033ff7ffdd9fa1",
+        "11eefb3c86bf9cc08009b05b49559197bf37f2f0866211255fd35ba7c8f66af6"
+      ],
+      "mask_png_bytes_equal": true
+    },
+    {
+      "sample": "Validaci\u00f3n",
+      "pages": [
+        "0004.png",
+        "0005.png",
+        "0006.png"
+      ],
+      "reference_seconds": 132.8001504999702,
+      "patterns_seconds": 37.15671129099792,
+      "f1_050": 0.8901569186875892,
+      "f1_075": 0.7332382310984308,
+      "boxes": [
+        130,
+        101,
+        129
+      ],
+      "box_sha256": [
+        "a6da6724b4346a2852173caf2029c60031d22860c6641555d7acf97558bbf06e",
+        "d764744e606b8b22167ddbdfe5d685d51ee938a3dee8708406341eeb01bc5720",
+        "bb47146d332b2cb10fb4711b7bbe153436345b0d97b8c6c8a518e697446edef2"
+      ],
+      "mask_png_bytes_equal": true
+    }
+  ],
+  "validation_files": [
+    {
+      "path": "images/0004.jpg",
+      "source": "https://huggingface.co/datasets/badrivishalk/TEXTRON_INDIC_DATASETS/resolve/e62c7e5b264b021ab74be0e31c34e8241d80ea81/TEXTRON_INDIC_DATASETS/Handwritten/PhDIndic11_Devanagari/images/0004.jpg",
+      "sha256": "3bcab17905f4b36836c5c23643cd84893336e592df800bcad5c85ed52e92c783"
+    },
+    {
+      "path": "txt/0004.txt",
+      "source": "https://huggingface.co/datasets/badrivishalk/TEXTRON_INDIC_DATASETS/resolve/e62c7e5b264b021ab74be0e31c34e8241d80ea81/TEXTRON_INDIC_DATASETS/Handwritten/PhDIndic11_Devanagari/txt/0004.txt",
+      "sha256": "f30ff99e39d8e1326e3988ed0307d4faeed74887f2ea33444b07a8a834e1e473"
+    },
+    {
+      "path": "images/0005.jpg",
+      "source": "https://huggingface.co/datasets/badrivishalk/TEXTRON_INDIC_DATASETS/resolve/e62c7e5b264b021ab74be0e31c34e8241d80ea81/TEXTRON_INDIC_DATASETS/Handwritten/PhDIndic11_Devanagari/images/0005.jpg",
+      "sha256": "49900b75fec4ab78586274bcaf32df7306eab2aece137919f55a939cfb231fd5"
+    },
+    {
+      "path": "txt/0005.txt",
+      "source": "https://huggingface.co/datasets/badrivishalk/TEXTRON_INDIC_DATASETS/resolve/e62c7e5b264b021ab74be0e31c34e8241d80ea81/TEXTRON_INDIC_DATASETS/Handwritten/PhDIndic11_Devanagari/txt/0005.txt",
+      "sha256": "abb5c7a0559789aa3709fe2defd1130f9fecf644812e024b848ff81ed9346911"
+    },
+    {
+      "path": "images/0006.jpg",
+      "source": "https://huggingface.co/datasets/badrivishalk/TEXTRON_INDIC_DATASETS/resolve/e62c7e5b264b021ab74be0e31c34e8241d80ea81/TEXTRON_INDIC_DATASETS/Handwritten/PhDIndic11_Devanagari/images/0006.jpg",
+      "sha256": "7605a48ee5040e2afb81b9b7d6d0ad2f17c268973b60de49fa747669ccb8fc32"
+    },
+    {
+      "path": "txt/0006.txt",
+      "source": "https://huggingface.co/datasets/badrivishalk/TEXTRON_INDIC_DATASETS/resolve/e62c7e5b264b021ab74be0e31c34e8241d80ea81/TEXTRON_INDIC_DATASETS/Handwritten/PhDIndic11_Devanagari/txt/0006.txt",
+      "sha256": "c654f073bb5c6bf56f4cec791d2dd13d4c82424350fcff8f446d998ed4192080"
+    }
+  ]
+}
