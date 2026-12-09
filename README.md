@@ -81,6 +81,8 @@ xychart-beta
 > [!NOTE]
 > This is a preliminary reproducibility benchmark, not a full-dataset evaluation, a reproduction of the original paper's reported results, or evidence of improvement over TEXTRON. Text detection is evaluated here; character recognition accuracy and autonomous research performance are not measured.
 
+The [pattern fusion pilot](docs/fusion-pilot.md) evaluates a faster way to apply the same CAGE checkpoint. On three validation pages, runtime fell from 132.80 to 37.16 seconds with identical masks and word boxes. The report includes the protocol and results for all six pages.
+
 **Evidence:** [Baseline protocol](docs/baseline.md) · [Benchmark manifest](docs/benchmarks/devanagari-three.json) · [Clean-install verification](docs/benchmarks/clean-install-macos-arm64.json)
 
 ## Architecture
