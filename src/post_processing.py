@@ -9,7 +9,7 @@ import json
 
 
 ### Postprocessing Step
-def get_bboxes(file):
+def get_bboxes(file, expansion=None, anchored=False, height_scale=None):
 
     img = cv2.imread(RESULTS_DIR + file)
 
@@ -32,10 +32,15 @@ def get_bboxes(file):
     # Draw a bounding box around all contours
     for c in contours:
         x, y, w, h = cv2.boundingRect(c)
+        raw_height = h
         w = int(w*(1/WIDTH_THRESHOLD))
         h = int(h*(1/HEIGHT_THRESHOLD))
         # Make sure contour area is large enough
         if (cv2.contourArea(c)) > (width*height)/100000 and h<(height/4) and (w < width/2) and cv2.contourArea(c)>30:
+            if expansion is not None:
+                x, y, w, h = contour_box(c, gray.shape, expansion, anchored)
+            elif height_scale is not None:
+                h = min(gray.shape[0] - y, round(raw_height * height_scale))
             bboxes.append(['text',1,x, y, w, h])
 
     final_img = cv2.imread(INPUT_IMG_DIR + file)
@@ -51,6 +56,26 @@ def get_bboxes(file):
     io.imsave(PREDICTIONS_DIR + name + '_pred.jpg', final_img)
     df.to_csv(OUT_TXT_DIR + name + '.txt', sep=' ',index=False, header=False)
     
+
+def contour_box(contour, image_shape, expansion, anchored=False):
+    """Expand a contour by a geometry-dependent margin within the page."""
+    x, y, width, height = cv2.boundingRect(contour)
+    perimeter = cv2.arcLength(contour, True)
+    distance = expansion * cv2.contourArea(contour) / perimeter if perimeter else 0
+    rows, columns = image_shape
+    if anchored:
+        # Keep TEXTRON's top-left anchor and allocate the margin across axes
+        # using the ratio of its original fractional expansion.
+        horizontal_factor = (1 / WIDTH_THRESHOLD - 1) / (1 / HEIGHT_THRESHOLD - 1)
+        left, top = x, y
+        right = min(columns, x + width + round(distance * horizontal_factor))
+        bottom = min(rows, y + height + round(distance))
+    else:
+        margin = round(distance)
+        left, top = max(0, x - margin), max(0, y - margin)
+        right, bottom = min(columns, x + width + margin), min(rows, y + height + margin)
+    return left, top, right - left, bottom - top
+
 
 def coco_conversion():
     coco_dict = {

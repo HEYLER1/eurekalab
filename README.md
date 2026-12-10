@@ -33,6 +33,7 @@ The long-term goal is to integrate a research agent with an auditable execution 
 | Capability | Status |
 |:--|:--|
 | Isolated execution of the TEXTRON baseline | Implemented |
+| Experimental CAGE connected-agreement refinement | Implemented; three-page pilot |
 | Independent ground-truth evaluation | Implemented |
 | Experiment artifacts and provenance tracking | Implemented |
 | Hash-verified public benchmark assets | Implemented |
@@ -82,6 +83,8 @@ xychart-beta
 > This is a preliminary reproducibility benchmark, not a full-dataset evaluation, a reproduction of the original paper's reported results, or evidence of improvement over TEXTRON. Text detection is evaluated here; character recognition accuracy and autonomous research performance are not measured.
 
 The [pattern fusion pilot](docs/fusion-pilot.md) evaluates a faster way to apply the same CAGE checkpoint. On three validation pages, runtime fell from 132.80 to 37.16 seconds with identical masks and word boxes. The report includes the protocol and results for all six pages.
+
+The [connected-agreement pilot](docs/connected-agreement.md) adds only four-signal patterns that form an 8-connected component touching TEXTRON's existing foreground. The three-page holdout improved F1 by 0.68 percentage points at IoU 0.50 and 0.63 points at IoU 0.75. Treat this as an early result; a larger independent evaluation is still needed.
 
 **Evidence:** [Baseline protocol](docs/baseline.md) · [Benchmark manifest](docs/benchmarks/devanagari-three.json) · [Clean-install verification](docs/benchmarks/clean-install-macos-arm64.json)
 

@@ -376,10 +376,14 @@ def run():
     ### Predictions on Test
     test_data = sorted(test_data)
     table = None
-    if os.environ.get('TEXTRON_FUSION', 'reference') == 'patterns':
-        from src.pattern_fusion import build_pattern_table, fuse_patterns
+    save_patterns = os.environ.get("TEXTRON_SAVE_PATTERNS") == "1"
+    fusion = os.environ.get('TEXTRON_FUSION', 'reference')
+    if fusion not in ('reference', 'patterns', 'cage-connected'):
+        raise ValueError(f'Unknown TEXTRON_FUSION mode: {fusion}')
+    if fusion != 'reference':
+        from src.pattern_fusion import build_pattern_table, connected_agreement, encode_patterns
         if not PRED_ONLY:
-            raise ValueError('Pattern fusion requires prediction mode')
+            raise ValueError('Alternative CAGE fusion requires prediction mode')
         table = build_pattern_table(PARAMS_FILE, TEXT_CLASSES_FILE, QUALITY_GUIDE, lab_funcs)
     for img_file in tqdm(test_data):
         if not (os.path.exists(RESULTS_DIR + img_file)):
@@ -389,7 +393,13 @@ def run():
             if table is None:
                 cage(img_file, lf.pixels, only_pred=PRED_ONLY)
             else:
-                mask = fuse_patterns(table, lf.DOCTR, lf.TESSERACT, lf.CONTOUR, lf.SEGMENTATION)
+                codes = encode_patterns(lf.DOCTR, lf.TESSERACT, lf.CONTOUR, lf.SEGMENTATION)
+                if save_patterns:
+                    np.save(Path(RESULTS_DIR) / (Path(img_file).stem + '.patterns.npy'), codes)
+                mask = table[codes] * np.uint8(255)
+                if fusion == 'cage-connected':
+                    additions = connected_agreement(mask == 0, codes == 0b1100)
+                    mask[additions] = 0
                 Image.fromarray(mask).save(Path(RESULTS_DIR) / img_file)
             fusion_ready = perf_counter()
             get_bboxes(img_file)

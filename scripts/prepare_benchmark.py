@@ -1,4 +1,4 @@
-"""Restore the public three-page benchmark and weights, verifying every file."""
+"""Restore a public benchmark from its manifest and verify every asset."""
 import argparse
 import hashlib
 import json
@@ -139,15 +139,29 @@ def prepare_asset(project_dir, asset):
             os.close(root_fd)
 
 
+def manifest_assets(manifest):
+    """Resolve data, checkpoint, and model assets from a benchmark manifest."""
+    if 'holdout_files' in manifest:
+        root = Path(manifest['asset_root'])
+        assets = [dict(asset, path=(root / asset['path']).as_posix())
+                  for asset in manifest['holdout_files']]
+    else:
+        assets = [asset for sample in manifest['dataset']['samples']
+                  for asset in sample['files']]
+    assets.append(manifest['cage_params'])
+    assets.extend(manifest['model_info']['weight_files'].values())
+    return assets
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--project-dir', type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument('--manifest', type=Path,
+                        default=Path(__file__).resolve().parents[1] / 'docs/benchmarks/devanagari-three.json')
     args = parser.parse_args(argv)
-    manifest_path = Path(__file__).resolve().parents[1] / 'docs/benchmarks/devanagari-three.json'
+    manifest_path = args.manifest if args.manifest.is_absolute() else Path(__file__).resolve().parents[1] / args.manifest
     manifest = json.loads(manifest_path.read_text())
-    assets = [f for sample in manifest['dataset']['samples'] for f in sample['files']]
-    assets += [manifest['cage_params']]
-    assets += list(manifest['model_info']['weight_files'].values())
+    assets = manifest_assets(manifest)
     for asset in assets:
         print(f"Preparing {asset['path']} ...", flush=True)
         print(f"  {prepare_asset(args.project_dir, asset)}", flush=True)

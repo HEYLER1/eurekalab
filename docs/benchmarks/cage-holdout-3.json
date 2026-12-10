@@ -1,0 +1,32 @@
+[
+  {
+    "path": "images/0007.jpg",
+    "source": "https://huggingface.co/datasets/badrivishalk/TEXTRON_INDIC_DATASETS/resolve/e62c7e5b264b021ab74be0e31c34e8241d80ea81/TEXTRON_INDIC_DATASETS/Handwritten/PhDIndic11_Devanagari/images/0007.jpg",
+    "sha256": "80b89b6c8efc28122c64c725dc6b32799a5452f888e510f744aed32db551a08a"
+  },
+  {
+    "path": "txt/0007.txt",
+    "source": "https://huggingface.co/datasets/badrivishalk/TEXTRON_INDIC_DATASETS/resolve/e62c7e5b264b021ab74be0e31c34e8241d80ea81/TEXTRON_INDIC_DATASETS/Handwritten/PhDIndic11_Devanagari/txt/0007.txt",
+    "sha256": "669786cb434d71587cf1c1cbe4bb8f92ddad9a8670d87a99df15002d65e0250f"
+  },
+  {
+    "path": "images/0008.jpg",
+    "source": "https://huggingface.co/datasets/badrivishalk/TEXTRON_INDIC_DATASETS/resolve/e62c7e5b264b021ab74be0e31c34e8241d80ea81/TEXTRON_INDIC_DATASETS/Handwritten/PhDIndic11_Devanagari/images/0008.jpg",
+    "sha256": "ea91127e0961456b320d1d422454afb953aec4aa1c2c7ccb0d22e72950bd0d99"
+  },
+  {
+    "path": "txt/0008.txt",
+    "source": "https://huggingface.co/datasets/badrivishalk/TEXTRON_INDIC_DATASETS/resolve/e62c7e5b264b021ab74be0e31c34e8241d80ea81/TEXTRON_INDIC_DATASETS/Handwritten/PhDIndic11_Devanagari/txt/0008.txt",
+    "sha256": "086673cc8296f5860274f7942c24836863aacd81873b1223053aa8f0388efe24"
+  },
+  {
+    "path": "images/0009.jpg",
+    "source": "https://huggingface.co/datasets/badrivishalk/TEXTRON_INDIC_DATASETS/resolve/e62c7e5b264b021ab74be0e31c34e8241d80ea81/TEXTRON_INDIC_DATASETS/Handwritten/PhDIndic11_Devanagari/images/0009.jpg",
+    "sha256": "c8fcd673538d34cf862e1856e2982ec7b4f82827ff20d1e9988c46fb2a6e5e78"
+  },
+  {
+    "path": "txt/0009.txt",
+    "source": "https://huggingface.co/datasets/badrivishalk/TEXTRON_INDIC_DATASETS/resolve/e62c7e5b264b021ab74be0e31c34e8241d80ea81/TEXTRON_INDIC_DATASETS/Handwritten/PhDIndic11_Devanagari/txt/0009.txt",
+    "sha256": "93956824bfcf244f1bc170fa4987ccb51ac68bb782b6fcb332acfbc297728a5b"
+  }
+]

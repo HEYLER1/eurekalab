@@ -1,11 +1,12 @@
 import hashlib
 import io
+import json
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from scripts.prepare_benchmark import prepare_asset
+from scripts.prepare_benchmark import main, manifest_assets, prepare_asset
 
 
 class AssetDownloadTests(unittest.TestCase):
@@ -19,6 +20,52 @@ class AssetDownloadTests(unittest.TestCase):
             'source': 'https://example.org/sample.bin',
             'sha256': hashlib.sha256(self.payload).hexdigest(),
         }
+
+    def test_manifest_assets_include_holdout_pages_checkpoint_and_model_weights(self):
+        manifest = {
+            'asset_root': 'data/eurekalab/holdout',
+            'holdout_files': [{'path': 'images/0001.jpg', 'source': 'https://example.org/0001.jpg',
+                               'sha256': 'image-hash'}],
+            'cage_params': {'path': 'results/params/cage.pkl', 'source': 'https://example.org/cage.pkl',
+                            'sha256': 'cage-hash'},
+            'model_info': {'weight_files': {'detector': {
+                'path': '.cache/doctr/models/detector.pt', 'source': 'https://example.org/detector.pt',
+                'sha256': 'model-hash'}}},
+        }
+        assets = manifest_assets(manifest)
+        self.assertEqual([asset['path'] for asset in assets], [
+            'data/eurekalab/holdout/images/0001.jpg',
+            'results/params/cage.pkl',
+            '.cache/doctr/models/detector.pt',
+        ])
+
+    def test_primary_benchmark_manifest_assets_remain_supported(self):
+        manifest = {
+            'dataset': {'samples': [{'files': [self.asset]}]},
+            'cage_params': {'path': 'results/params/cage.pkl'},
+            'model_info': {'weight_files': {'detector': {'path': '.cache/detector.pt'}}},
+        }
+        self.assertEqual([asset['path'] for asset in manifest_assets(manifest)], [
+            'data/sample.bin', 'results/params/cage.pkl', '.cache/detector.pt',
+        ])
+
+    def test_cli_prepares_every_asset_in_the_selected_manifest(self):
+        manifest = {
+            'asset_root': 'data/eurekalab/holdout',
+            'holdout_files': [{'path': 'images/0001.jpg', 'source': 'https://example.org/0001.jpg',
+                               'sha256': 'image-hash'}],
+            'cage_params': {'path': 'results/params/cage.pkl', 'source': 'https://example.org/cage.pkl',
+                            'sha256': 'cage-hash'},
+            'model_info': {'weight_files': {'detector': {
+                'path': '.cache/doctr/models/detector.pt', 'source': 'https://example.org/detector.pt',
+                'sha256': 'model-hash'}}},
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            manifest_path = Path(directory) / 'manifest.json'
+            manifest_path.write_text(json.dumps(manifest))
+            with patch('scripts.prepare_benchmark.prepare_asset', return_value='verified') as prepare:
+                self.assertEqual(main(['--project-dir', directory, '--manifest', str(manifest_path)]), 0)
+            self.assertEqual(prepare.call_count, 3)
 
     def test_download_is_verified_and_second_call_uses_existing_file(self):
         with patch('urllib.request.urlopen', return_value=io.BytesIO(self.payload)) as download:

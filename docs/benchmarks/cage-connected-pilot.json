@@ -1,0 +1,368 @@
+{
+  "holdout_files": [
+    {
+      "path": "images/0010.jpg",
+      "source": "https://huggingface.co/datasets/badrivishalk/TEXTRON_INDIC_DATASETS/resolve/e62c7e5b264b021ab74be0e31c34e8241d80ea81/TEXTRON_INDIC_DATASETS/Handwritten/PhDIndic11_Devanagari/images/0010.jpg",
+      "sha256": "1061ddd950ed6e8c37cc690dfcd3f634c5ac7df10264362b4dfa8c9bee65848e"
+    },
+    {
+      "path": "txt/0010.txt",
+      "source": "https://huggingface.co/datasets/badrivishalk/TEXTRON_INDIC_DATASETS/resolve/e62c7e5b264b021ab74be0e31c34e8241d80ea81/TEXTRON_INDIC_DATASETS/Handwritten/PhDIndic11_Devanagari/txt/0010.txt",
+      "sha256": "596ca3622b1a430a119568ad4a1894d85cb6a15b3c204f93bd9152e84d55b2ba"
+    },
+    {
+      "path": "images/0011.jpg",
+      "source": "https://huggingface.co/datasets/badrivishalk/TEXTRON_INDIC_DATASETS/resolve/e62c7e5b264b021ab74be0e31c34e8241d80ea81/TEXTRON_INDIC_DATASETS/Handwritten/PhDIndic11_Devanagari/images/0011.jpg",
+      "sha256": "07acaf45b87b8c121f406b5774f2a5007b0962d07913d2d7a9f513e252800e06"
+    },
+    {
+      "path": "txt/0011.txt",
+      "source": "https://huggingface.co/datasets/badrivishalk/TEXTRON_INDIC_DATASETS/resolve/e62c7e5b264b021ab74be0e31c34e8241d80ea81/TEXTRON_INDIC_DATASETS/Handwritten/PhDIndic11_Devanagari/txt/0011.txt",
+      "sha256": "415be3580895091680ebe4935594ef50fd2461e17c81f7d0848cbd58f4c5ec94"
+    },
+    {
+      "path": "images/0012.jpg",
+      "source": "https://huggingface.co/datasets/badrivishalk/TEXTRON_INDIC_DATASETS/resolve/e62c7e5b264b021ab74be0e31c34e8241d80ea81/TEXTRON_INDIC_DATASETS/Handwritten/PhDIndic11_Devanagari/images/0012.jpg",
+      "sha256": "2ad29bd77228cddffce38e13c223ce1e8b508b45c801aa0dd9590409ff10c1b6"
+    },
+    {
+      "path": "txt/0012.txt",
+      "source": "https://huggingface.co/datasets/badrivishalk/TEXTRON_INDIC_DATASETS/resolve/e62c7e5b264b021ab74be0e31c34e8241d80ea81/TEXTRON_INDIC_DATASETS/Handwritten/PhDIndic11_Devanagari/txt/0012.txt",
+      "sha256": "234d645c19fe5804976264d51276c3d18c958eea78d9c25b681361fa5b7911ec"
+    }
+  ],
+  "groups": {
+    "dev": {
+      "seconds": 0.38478145899716765,
+      "connected": true,
+      "added_pixels": 40057,
+      "reference": {
+        "0.5": {
+          "tp": 347,
+          "fp": 42,
+          "fn": 26,
+          "precision": 0.8920308483290489,
+          "recall": 0.9302949061662198,
+          "f1": 0.910761154855643,
+          "images": 3,
+          "iou_threshold": 0.5,
+          "box_format": "xywh",
+          "class": "text",
+          "matcher": "repository Pascal VOC; stable descending confidence; input row order for ties",
+          "coordinate_convention": "reference evaluator inclusive endpoints",
+          "zero_denominator_policy": "0.0 for independently annotated empty cases"
+        },
+        "0.75": {
+          "tp": 267,
+          "fp": 122,
+          "fn": 106,
+          "precision": 0.6863753213367609,
+          "recall": 0.7158176943699732,
+          "f1": 0.7007874015748031,
+          "images": 3,
+          "iou_threshold": 0.75,
+          "box_format": "xywh",
+          "class": "text",
+          "matcher": "repository Pascal VOC; stable descending confidence; input row order for ties",
+          "coordinate_convention": "reference evaluator inclusive endpoints",
+          "zero_denominator_policy": "0.0 for independently annotated empty cases"
+        }
+      },
+      "override": {
+        "0.5": {
+          "tp": 349,
+          "fp": 39,
+          "fn": 24,
+          "precision": 0.8994845360824743,
+          "recall": 0.935656836461126,
+          "f1": 0.9172141918528253,
+          "images": 3,
+          "iou_threshold": 0.5,
+          "box_format": "xywh",
+          "class": "text",
+          "matcher": "repository Pascal VOC; stable descending confidence; input row order for ties",
+          "coordinate_convention": "reference evaluator inclusive endpoints",
+          "zero_denominator_policy": "0.0 for independently annotated empty cases"
+        },
+        "0.75": {
+          "tp": 276,
+          "fp": 112,
+          "fn": 97,
+          "precision": 0.711340206185567,
+          "recall": 0.739946380697051,
+          "f1": 0.7253613666228647,
+          "images": 3,
+          "iou_threshold": 0.75,
+          "box_format": "xywh",
+          "class": "text",
+          "matcher": "repository Pascal VOC; stable descending confidence; input row order for ties",
+          "coordinate_convention": "reference evaluator inclusive endpoints",
+          "zero_denominator_policy": "0.0 for independently annotated empty cases"
+        }
+      }
+    },
+    "holdout": {
+      "seconds": 0.46833737497217953,
+      "connected": true,
+      "added_pixels": 56083,
+      "reference": {
+        "0.5": {
+          "tp": 307,
+          "fp": 100,
+          "fn": 46,
+          "precision": 0.7542997542997543,
+          "recall": 0.8696883852691218,
+          "f1": 0.8078947368421052,
+          "images": 3,
+          "iou_threshold": 0.5,
+          "box_format": "xywh",
+          "class": "text",
+          "matcher": "repository Pascal VOC; stable descending confidence; input row order for ties",
+          "coordinate_convention": "reference evaluator inclusive endpoints",
+          "zero_denominator_policy": "0.0 for independently annotated empty cases"
+        },
+        "0.75": {
+          "tp": 218,
+          "fp": 189,
+          "fn": 135,
+          "precision": 0.5356265356265356,
+          "recall": 0.6175637393767706,
+          "f1": 0.5736842105263158,
+          "images": 3,
+          "iou_threshold": 0.75,
+          "box_format": "xywh",
+          "class": "text",
+          "matcher": "repository Pascal VOC; stable descending confidence; input row order for ties",
+          "coordinate_convention": "reference evaluator inclusive endpoints",
+          "zero_denominator_policy": "0.0 for independently annotated empty cases"
+        }
+      },
+      "override": {
+        "0.5": {
+          "tp": 311,
+          "fp": 94,
+          "fn": 42,
+          "precision": 0.7679012345679013,
+          "recall": 0.8810198300283286,
+          "f1": 0.820580474934037,
+          "images": 3,
+          "iou_threshold": 0.5,
+          "box_format": "xywh",
+          "class": "text",
+          "matcher": "repository Pascal VOC; stable descending confidence; input row order for ties",
+          "coordinate_convention": "reference evaluator inclusive endpoints",
+          "zero_denominator_policy": "0.0 for independently annotated empty cases"
+        },
+        "0.75": {
+          "tp": 218,
+          "fp": 187,
+          "fn": 135,
+          "precision": 0.5382716049382716,
+          "recall": 0.6175637393767706,
+          "f1": 0.575197889182058,
+          "images": 3,
+          "iou_threshold": 0.75,
+          "box_format": "xywh",
+          "class": "text",
+          "matcher": "repository Pascal VOC; stable descending confidence; input row order for ties",
+          "coordinate_convention": "reference evaluator inclusive endpoints",
+          "zero_denominator_policy": "0.0 for independently annotated empty cases"
+        }
+      }
+    },
+    "fresh": {
+      "seconds": 0.4800512079964392,
+      "connected": true,
+      "added_pixels": 19043,
+      "reference": {
+        "0.5": {
+          "tp": 295,
+          "fp": 76,
+          "fn": 48,
+          "precision": 0.7951482479784366,
+          "recall": 0.8600583090379009,
+          "f1": 0.8263305322128851,
+          "images": 3,
+          "iou_threshold": 0.5,
+          "box_format": "xywh",
+          "class": "text",
+          "matcher": "repository Pascal VOC; stable descending confidence; input row order for ties",
+          "coordinate_convention": "reference evaluator inclusive endpoints",
+          "zero_denominator_policy": "0.0 for independently annotated empty cases"
+        },
+        "0.75": {
+          "tp": 179,
+          "fp": 192,
+          "fn": 164,
+          "precision": 0.48247978436657685,
+          "recall": 0.521865889212828,
+          "f1": 0.5014005602240896,
+          "images": 3,
+          "iou_threshold": 0.75,
+          "box_format": "xywh",
+          "class": "text",
+          "matcher": "repository Pascal VOC; stable descending confidence; input row order for ties",
+          "coordinate_convention": "reference evaluator inclusive endpoints",
+          "zero_denominator_policy": "0.0 for independently annotated empty cases"
+        }
+      },
+      "override": {
+        "0.5": {
+          "tp": 297,
+          "fp": 73,
+          "fn": 46,
+          "precision": 0.8027027027027027,
+          "recall": 0.8658892128279884,
+          "f1": 0.8330995792426368,
+          "images": 3,
+          "iou_threshold": 0.5,
+          "box_format": "xywh",
+          "class": "text",
+          "matcher": "repository Pascal VOC; stable descending confidence; input row order for ties",
+          "coordinate_convention": "reference evaluator inclusive endpoints",
+          "zero_denominator_policy": "0.0 for independently annotated empty cases"
+        },
+        "0.75": {
+          "tp": 181,
+          "fp": 189,
+          "fn": 162,
+          "precision": 0.4891891891891892,
+          "recall": 0.5276967930029155,
+          "f1": 0.5077138849929874,
+          "images": 3,
+          "iou_threshold": 0.75,
+          "box_format": "xywh",
+          "class": "text",
+          "matcher": "repository Pascal VOC; stable descending confidence; input row order for ties",
+          "coordinate_convention": "reference evaluator inclusive endpoints",
+          "zero_denominator_policy": "0.0 for independently annotated empty cases"
+        }
+      }
+    },
+    "fresh_global": {
+      "seconds": 0.4628584160236642,
+      "connected": false,
+      "added_pixels": 20252,
+      "reference": {
+        "0.5": {
+          "tp": 295,
+          "fp": 76,
+          "fn": 48,
+          "precision": 0.7951482479784366,
+          "recall": 0.8600583090379009,
+          "f1": 0.8263305322128851,
+          "images": 3,
+          "iou_threshold": 0.5,
+          "box_format": "xywh",
+          "class": "text",
+          "matcher": "repository Pascal VOC; stable descending confidence; input row order for ties",
+          "coordinate_convention": "reference evaluator inclusive endpoints",
+          "zero_denominator_policy": "0.0 for independently annotated empty cases"
+        },
+        "0.75": {
+          "tp": 179,
+          "fp": 192,
+          "fn": 164,
+          "precision": 0.48247978436657685,
+          "recall": 0.521865889212828,
+          "f1": 0.5014005602240896,
+          "images": 3,
+          "iou_threshold": 0.75,
+          "box_format": "xywh",
+          "class": "text",
+          "matcher": "repository Pascal VOC; stable descending confidence; input row order for ties",
+          "coordinate_convention": "reference evaluator inclusive endpoints",
+          "zero_denominator_policy": "0.0 for independently annotated empty cases"
+        }
+      },
+      "override": {
+        "0.5": {
+          "tp": 298,
+          "fp": 77,
+          "fn": 45,
+          "precision": 0.7946666666666666,
+          "recall": 0.8688046647230321,
+          "f1": 0.83008356545961,
+          "images": 3,
+          "iou_threshold": 0.5,
+          "box_format": "xywh",
+          "class": "text",
+          "matcher": "repository Pascal VOC; stable descending confidence; input row order for ties",
+          "coordinate_convention": "reference evaluator inclusive endpoints",
+          "zero_denominator_policy": "0.0 for independently annotated empty cases"
+        },
+        "0.75": {
+          "tp": 182,
+          "fp": 193,
+          "fn": 161,
+          "precision": 0.48533333333333334,
+          "recall": 0.5306122448979592,
+          "f1": 0.5069637883008357,
+          "images": 3,
+          "iou_threshold": 0.75,
+          "box_format": "xywh",
+          "class": "text",
+          "matcher": "repository Pascal VOC; stable descending confidence; input row order for ties",
+          "coordinate_convention": "reference evaluator inclusive endpoints",
+          "zero_denominator_policy": "0.0 for independently annotated empty cases"
+        }
+      }
+    }
+  },
+  "experiment": "Connected agreement refinement for the official TEXTRON CAGE fusion",
+  "asset_root": "data/eurekalab/cage-connected-holdout-3",
+  "cage_params": {
+    "sha256": "6a64d6eb9a82e18a1127df5e37e034703a796b85d7993df211cda33a718cffe7",
+    "source": "https://github.com/IITB-LEAP-OCR/TEXTRON/releases/download/parameters/SAP_8LF_params.pkl",
+    "path": "results/params/SAP_8LF_params.pkl",
+    "bytes": 1070
+  },
+  "model_info": {
+    "device": "cpu",
+    "det_arch": "db_resnet50",
+    "reco_arch": "crnn_vgg16_bn",
+    "weight_sources": {
+      "detector": "https://doctr-static.mindee.com/models?id=v0.7.0/db_resnet50-79bd7d70.pt&src=0",
+      "recognizer": "https://doctr-static.mindee.com/models?id=v0.12.0/crnn_vgg16_bn-0417f351.pt&src=0"
+    },
+    "weight_files": {
+      "detector": {
+        "path": ".cache/doctr/models/db_resnet50-79bd7d70.pt",
+        "source": "https://github.com/mindee/doctr/releases/download/v0.7.0/db_resnet50-79bd7d70.pt",
+        "bytes": 102021912,
+        "sha256": "79bd7d702506703b89cf11afa42d12aebf5cf25c3618e6ffd5f85772240ca483"
+      },
+      "recognizer": {
+        "path": ".cache/doctr/models/crnn_vgg16_bn-0417f351.pt",
+        "source": "https://github.com/mindee/doctr/releases/download/v0.12.0/crnn_vgg16_bn-0417f351.pt",
+        "bytes": 63303144,
+        "sha256": "0417f3511f5c75369bdcbe06539853b9c2d170aa3baceb2acc454c775ddac087"
+      }
+    }
+  },
+  "integrated_validation": {
+    "status": "completed",
+    "fusion_mode": "cage-connected",
+    "save_patterns": true,
+    "duration_seconds": 36.293304416001774,
+    "timing_note": "Single local CPU run; timing is descriptive and not a speed comparison.",
+    "metrics": {
+      "0.5": {
+        "tp": 297,
+        "fp": 73,
+        "fn": 46,
+        "precision": 0.8027027027027027,
+        "recall": 0.8658892128279884,
+        "f1": 0.8330995792426368
+      },
+      "0.75": {
+        "tp": 181,
+        "fp": 189,
+        "fn": 162,
+        "precision": 0.4891891891891892,
+        "recall": 0.5276967930029155,
+        "f1": 0.5077138849929874
+      }
+    }
+  }
+}
