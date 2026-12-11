@@ -3,9 +3,6 @@ __pycache__/
 *.py[cod]
 *$py.class
 
-# Remove data
-./data/
-
 # C extensions
 *.so
 
@@ -131,13 +128,19 @@ dmypy.json
 # Pyre type checker
 .pyre/
 
-# Intermediate files: .pkl, .csv, .json
-*.pkl
-*.json
-*.csv
-sms_log_1.txt
-temp.jpg
+# Local, generated, and downloaded files (keep rules path-based, not by extension)
+/data/
+/results/
+/local/
+/.cache/
+/.uv-cache/
+/.superpowers/
+.DS_Store
 
-# Reproducible runs contain input snapshots and generated artifacts.
-results/baseline/
-data/eurekalab/
+# Files the original TEXTRON worker writes into its working directory
+pickle_T.pkl
+pickle_U.pkl
+sms_log_*.txt
+temp.jpg
+/model_info.json
+/results_only_some.csv
