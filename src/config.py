@@ -5,7 +5,7 @@ BASE_DIR = Path(__file__).resolve().parents[1]
 
 
 ### Path to the Data and Results directories
-INPUT_DATA_DIR = str(Path(os.environ.get('TEXTRON_INPUT_DATA_DIR', BASE_DIR / 'TEXTRON_datasets/Handwritten/PhDIndic11_Devanagari')).resolve()) + os.sep
+INPUT_DATA_DIR = str(Path(os.environ.get('TEXTRON_INPUT_DATA_DIR', BASE_DIR / 'data/eurekalab/textron-devanagari-3')).resolve()) + os.sep
 RESULTS_DATA_DIR = str(Path(os.environ.get('TEXTRON_RESULTS_DATA_DIR', BASE_DIR / 'results')).resolve()) + os.sep
 
 
@@ -51,6 +51,13 @@ ANN_DOCTR_DIR = './../testing_sample/doctr_txt/'
 
 ### Used in MASK model LF to change intensity as hyperparameter
 LUMINOSITY = 1.0
+
+### Experimental signal options (defaults reproduce the reference baseline)
+BINARIZATION = os.environ.get('TEXTRON_BINARIZATION', 'otsu')  # otsu | sauvola
+SAUVOLA_WINDOW = int(os.environ.get('TEXTRON_SAUVOLA_WINDOW', '25'))
+SAUVOLA_K = float(os.environ.get('TEXTRON_SAUVOLA_K', '0.2'))
+TESSERACT_LANG = os.environ.get('TEXTRON_TESSERACT_LANG') or None  # None = Tesseract default (eng)
+NESTED_CONTAINMENT = float(os.environ['TEXTRON_NESTED_CONTAINMENT']) if os.environ.get('TEXTRON_NESTED_CONTAINMENT') else None
 
 ### Choose the Labeling Functions which should be run
 lab_funcs = [ 

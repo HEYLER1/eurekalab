@@ -72,7 +72,8 @@ class Labeling:
 ### Main Code
 if __name__ == "__main__":
 
-    dir_list = os.listdir(INPUT_IMG_DIR)
+    from src.image_files import list_image_names
+    dir_list = list_image_names(INPUT_IMG_DIR)
 
     ### Predictions on Test
     test_data = sorted(dir_list)

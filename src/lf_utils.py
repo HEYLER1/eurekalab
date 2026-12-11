@@ -4,7 +4,7 @@ import cv2
 import numpy as np
 import pandas as pd
 
-from skimage import io, filters, morphology, img_as_ubyte
+from skimage import io, filters, morphology, img_as_ubyte, color
 from skimage.util import invert
 from skimage.morphology import convex_hull_image
 from skimage.feature import canny
@@ -73,8 +73,8 @@ def get_pillow_image_edges(image, width_threshold, height_threshold):
     return get_boxes(cv_image, width_threshold, height_threshold, type="double")
 
 
-def get_segmentation_labels(image, width_threshold, height_threshold, thickness):
-    image = binarize_image(image)
+def get_segmentation_labels(image, width_threshold, height_threshold, thickness, binarization='otsu', window=25, k=0.2):
+    image = page_background(image, binarization, window, k)
     edges = canny(image)
     image = ndi.binary_fill_holes(edges)
     image = pure_binarize(image)
@@ -83,7 +83,19 @@ def get_segmentation_labels(image, width_threshold, height_threshold, thickness)
     return get_boxes(cv_image, width_threshold, height_threshold, thickness, type="double")
 
 
-def get_contour_labels(image, width_threshold, height_threshold, thickness):
+def page_background(image, binarization='otsu', window=25, k=0.2):
+    """Boolean page map, True for background. 'otsu' is the reference global threshold."""
+    if binarization == 'otsu':
+        return binarize_image(image)
+    if binarization != 'sauvola':
+        raise ValueError(f'Unknown binarization: {binarization}')
+    gray = image
+    if gray.ndim == 3:
+        gray = color.rgb2gray(color.rgba2rgb(gray) if gray.shape[-1] == 4 else gray)
+    return gray > filters.threshold_sauvola(gray, window_size=window, k=k)
+
+
+def get_contour_labels(image, width_threshold, height_threshold, thickness, binarization='otsu', window=25, k=0.2):
     """
     Args:
         image (numpy.ndarray): An input image as a NumPy array.
@@ -94,6 +106,10 @@ def get_contour_labels(image, width_threshold, height_threshold, thickness):
     Returns:
         numpy.ndarray: A binary image as a NumPy array with white pixels indicating the text regions.
     """
+    if binarization != 'otsu':
+        # Pre-binarize the BGR page; get_boxes' own Otsu threshold leaves a binary image unchanged.
+        background = page_background(image[..., ::-1], binarization, window, k)
+        image = cv2.cvtColor(img_as_ubyte(background), cv2.COLOR_GRAY2BGR)
     return get_boxes(image, width_threshold, height_threshold, thickness, "single")
 
 
@@ -169,7 +185,7 @@ def get_existing_doctr_labels(ann_dir,imgfile, image, width_threshold, height_th
     return image
 
 
-def get_tesseract_labels(image, width_threshold, height_threshold):
+def get_tesseract_labels(image, width_threshold, height_threshold, lang=None):
     """
     _summary_
 
@@ -179,7 +195,7 @@ def get_tesseract_labels(image, width_threshold, height_threshold):
     Returns:
         _type_: _description_
     """
-    d = image_to_data(image, output_type=Output.DICT)
+    d = image_to_data(image, lang=lang, output_type=Output.DICT)
     image = binarize_image(image)
     image = 0*image
     image = invert(image)

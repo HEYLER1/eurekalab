@@ -86,6 +86,8 @@ The [pattern fusion pilot](docs/fusion-pilot.md) evaluates a faster way to apply
 
 The [connected-agreement pilot](docs/connected-agreement.md) adds only four-signal patterns that form an 8-connected component touching TEXTRON's existing foreground. The three-page holdout improved F1 by 0.68 percentage points at IoU 0.50 and 0.63 points at IoU 0.75. Treat this as an early result; a larger independent evaluation is still needed.
 
+The [error diagnosis and nested-suppression pilots](docs/nested-suppression-and-signal-pilots.md) classify all false positives across the 12 saved pages and evaluate opt-in nested-box suppression (`--nested-containment 0.6`), Hindi Tesseract (`--tesseract-lang hin`), and Sauvola binarization. Combined with connected agreement, holdout F1 reached 84.21% (+1.58 points) at IoU 0.50 and 51.78% (+1.64 points) at IoU 0.75 while keeping the default baseline unchanged.
+
 **Evidence:** [Baseline protocol](docs/baseline.md) · [Benchmark manifest](docs/benchmarks/devanagari-three.json) · [Clean-install verification](docs/benchmarks/clean-install-macos-arm64.json)
 
 ## Architecture
@@ -214,6 +216,7 @@ eurekalab/
 │   ├── baseline.md
 │   ├── reproduce.md
 │   └── benchmarks/         # Public manifests and verification reports
+├── examples/spanish/       # Unannotated Spanish smoke-test documents
 ├── metrics/                # Reference evaluation implementation
 ├── requirements/           # Reference-platform dependency locks
 ├── scripts/                # Public benchmark preparation

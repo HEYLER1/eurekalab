@@ -1,4 +1,6 @@
 from src.config import *
+from src.image_files import list_image_names
+from pathlib import Path
 import cv2
 import skimage.io as io
 import pandas as pd
@@ -9,7 +11,7 @@ import json
 
 
 ### Postprocessing Step
-def get_bboxes(file, expansion=None, anchored=False, height_scale=None):
+def get_bboxes(file, expansion=None, anchored=False, height_scale=None, retrieval=cv2.RETR_TREE):
 
     img = cv2.imread(RESULTS_DIR + file)
 
@@ -25,7 +27,7 @@ def get_bboxes(file, expansion=None, anchored=False, height_scale=None):
 
     # Find the contours on the inverted binary image, and store them in a list
     # Contours are drawn around white blobs. hierarchy variable contains info on the relationship between the contours
-    contours, hierarchy = cv2.findContours(inverted_binary, cv2.RETR_TREE, cv2.CHAIN_APPROX_SIMPLE)
+    contours, hierarchy = cv2.findContours(inverted_binary, retrieval, cv2.CHAIN_APPROX_SIMPLE)
 
 
     bboxes = []
@@ -43,6 +45,11 @@ def get_bboxes(file, expansion=None, anchored=False, height_scale=None):
                 h = min(gray.shape[0] - y, round(raw_height * height_scale))
             bboxes.append(['text',1,x, y, w, h])
 
+    if NESTED_CONTAINMENT is not None:
+        from src.box_refinement import nested_mask
+        drop = nested_mask([b[2:] for b in bboxes], NESTED_CONTAINMENT)
+        bboxes = [b for b, d in zip(bboxes, drop) if not d]
+
     final_img = cv2.imread(INPUT_IMG_DIR + file)
     for b in bboxes:
         x = b[2]
@@ -52,7 +59,7 @@ def get_bboxes(file, expansion=None, anchored=False, height_scale=None):
         cv2.rectangle(final_img,(x,y), (x+w,y+h), (0, 255, 0),1)
 
     df = pd.DataFrame(bboxes, columns = ['label', 'confidence', 'X', 'Y', 'W', 'H'])
-    name = file[:len(file) - 4]
+    name = Path(file).stem
     io.imsave(PREDICTIONS_DIR + name + '_pred.jpg', final_img)
     df.to_csv(OUT_TXT_DIR + name + '.txt', sep=' ',index=False, header=False)
     
@@ -95,7 +102,7 @@ def coco_conversion():
 
     img_id = 0
     annotation_id = 0
-    for file in sorted(os.listdir(INPUT_IMG_DIR)):
+    for file in list_image_names(INPUT_IMG_DIR):
         # Add image and annotation information
         
         img = io.imread(INPUT_IMG_DIR + file)
@@ -110,7 +117,7 @@ def coco_conversion():
         coco_dict["images"].append(image_dict)
         
         # Read the annotations/ bbox info. from the corresponding CSV file
-        name = file[:len(file) - 4]
+        name = Path(file).stem
         df = pd.read_csv(OUT_TXT_DIR + name + '.txt', sep=' ', names = ['label', 'confidence', 'X', 'Y', 'W', 'H'])
 
         # Create a list of annotations for the current image

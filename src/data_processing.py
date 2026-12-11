@@ -20,14 +20,16 @@ class Labeling:
         self.CHULL        = get_convex_hull(image)
         self.EDGES        = get_image_edges(image, WIDTH_THRESHOLD, HEIGHT_THRESHOLD, SEGMENT_THICKNESS)
         # self.PILLOW_EDGES = get_pillow_image_edges(image2, WIDTH_THRESHOLD, HEIGHT_THRESHOLD)
-        self.CONTOUR      = get_contour_labels(image3, WIDTH_THRESHOLD, HEIGHT_THRESHOLD, CONTOUR_THICKNESS)
+        self.CONTOUR      = get_contour_labels(image3, WIDTH_THRESHOLD, HEIGHT_THRESHOLD, CONTOUR_THICKNESS,
+                                               BINARIZATION, SAUVOLA_WINDOW, SAUVOLA_K)
         # self.CONTOUR_REVERSE      = get_contour_labels(image3, WIDTH_THRESHOLD, HEIGHT_THRESHOLD, THICKNESS)
         self.TITLE_CONTOUR = get_title_contour_labels(image3, WIDTH_THRESHOLD, HEIGHT_THRESHOLD, 7)
         self.DOCTR        = get_doctr_labels(model, self.imgfile, image, WIDTH_THRESHOLD, HEIGHT_THRESHOLD)
         # self.DOCTR        = get_existing_doctr_labels(ANN_DOCTR_DIR, imgfile, image, WIDTH_THRESHOLD, HEIGHT_THRESHOLD)
-        self.TESSERACT    = get_tesseract_labels(image, WIDTH_THRESHOLD, HEIGHT_THRESHOLD)
+        self.TESSERACT    = get_tesseract_labels(image, WIDTH_THRESHOLD, HEIGHT_THRESHOLD, TESSERACT_LANG)
         self.MASK_HOLES   = get_mask_holes_labels(image)
         self.MASK_OBJECTS = get_mask_objects_labels(image, LUMINOSITY)
-        self.SEGMENTATION = get_segmentation_labels(image, WIDTH_THRESHOLD, HEIGHT_THRESHOLD, SEGMENT_THICKNESS)
+        self.SEGMENTATION = get_segmentation_labels(image, WIDTH_THRESHOLD, HEIGHT_THRESHOLD, SEGMENT_THICKNESS,
+                                                    BINARIZATION, SAUVOLA_WINDOW, SAUVOLA_K)
         self.pixels = get_pixels(image)
         self.image = image

@@ -6,6 +6,8 @@ from PIL import Image
 from tqdm import tqdm
 
 import json
+import os
+import tempfile
 from time import perf_counter
 import random
 import pandas as pd
@@ -19,6 +21,7 @@ from spear.spear.labeling import LFSet, PreLabels
 from spear.spear.cage import Cage
 
 from src.data_processing import Labeling, pixelLabels
+from src.image_files import list_image_names
 from src.post_processing import get_bboxes, coco_conversion
 
 import warnings
@@ -284,10 +287,17 @@ def cage(file, X, only_pred):
 
 
     path_json = TEXT_CLASSES_FILE
-    T_path_pkl = 'pickle_T.pkl' #test data - have true labels
-    U_path_pkl = 'pickle_U.pkl' #unlabelled data - don't have true labels
+    # SPEAR exchanges data through pickle files. Keep them in a per-call scratch
+    # directory so the worker never writes into the current working directory.
+    with tempfile.TemporaryDirectory(prefix='textron-cage-') as scratch:
+        _cage_predict(file, X, only_pred, rules, n_lfs, prob_arr, gold_label, path_json, Y.shape, scratch)
 
-    log_path_cage_1 = 'sms_log_1.txt' #cage is an algorithm, can be found below
+
+def _cage_predict(file, X, only_pred, rules, n_lfs, prob_arr, gold_label, path_json, shape, scratch):
+    T_path_pkl = os.path.join(scratch, 'pickle_T.pkl') #test data - have true labels
+    U_path_pkl = os.path.join(scratch, 'pickle_U.pkl') #unlabelled data - don't have true labels
+
+    log_path_cage_1 = os.path.join(RESULTS_DATA_DIR, 'sms_log_1.txt') #training log, only written when fitting
 
 
     if not (only_pred):
@@ -323,7 +333,7 @@ def cage(file, X, only_pred):
                                     qt = prob_arr, qc = prob_arr, metric_avg = ['binary'], n_epochs = CAGE_EPOCHS, lr = 0.01)
 
     labels = np.argmax(probs, 1)
-    x,y,_ = Y.shape
+    x,y,_ = shape
 
     labels = labels.reshape(x,y)
     im = Image.fromarray((labels * 255).astype(np.uint8))
@@ -355,7 +365,7 @@ def run():
         },
     }
     Path('model_info.json').write_text(json.dumps(model_info, indent=2))
-    dir_list = sorted(os.listdir(INPUT_IMG_DIR))
+    dir_list = list_image_names(INPUT_IMG_DIR)
 
     random.shuffle(dir_list)
 

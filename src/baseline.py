@@ -15,8 +15,9 @@ import sys
 import time
 import uuid
 
+from src.image_files import IMAGE_SUFFIXES, is_image_file
+
 ROOT = Path(__file__).resolve().parents[1]
-IMAGE_SUFFIXES = {'.png', '.jpg', '.jpeg', '.tif', '.tiff', '.bmp'}
 
 
 class _Termination(Exception):
@@ -80,8 +81,7 @@ def sha256(path):
 def select_images(directory, limit=None):
     if limit is not None and limit <= 0:
         raise ValueError('El límite debe ser positivo')
-    paths = sorted(p for p in Path(directory).iterdir()
-                   if p.is_file() and p.suffix.lower() in IMAGE_SUFFIXES)
+    paths = sorted(p for p in Path(directory).iterdir() if is_image_file(p))
     if not paths:
         raise ValueError('No se encontraron imágenes')
     if len({p.stem.casefold() for p in paths}) != len(paths):
@@ -190,7 +190,8 @@ def _source_metadata():
 
 def run_baseline(argv=None):
     parser = argparse.ArgumentParser(description='TEXTRON: ejecución aislada y reproducible del baseline.')
-    parser.add_argument('--input-dir', type=Path, default=ROOT / 'TEXTRON_datasets/Handwritten/PhDIndic11_Devanagari/images')
+    parser.add_argument('--input-dir', type=Path, default=ROOT / 'data/eurekalab/textron-devanagari-3/images',
+                        help='Default: public benchmark created by scripts/prepare_benchmark.py')
     parser.add_argument('--params', type=Path, default=ROOT / 'results/params/SAP_8LF_params.pkl')
     parser.add_argument('--output-root', type=Path, default=ROOT / 'results/baseline')
     parser.add_argument('--ground-truth-dir', type=Path)
@@ -202,6 +203,13 @@ def run_baseline(argv=None):
                         help='CAGE fusion: reference, exact pattern table, or connected 1100 agreement')
     parser.add_argument('--save-patterns', action='store_true',
                         help='Save four-signal pattern codes for reproducible analysis')
+    parser.add_argument('--binarization', choices=['otsu', 'sauvola'], default='otsu',
+                        help='Page binarization for the contour and segmentation signals (experimental)')
+    parser.add_argument('--sauvola-window', type=int, default=25)
+    parser.add_argument('--sauvola-k', type=float, default=0.2)
+    parser.add_argument('--tesseract-lang', help='Tesseract language, e.g. hin (default: Tesseract default, eng)')
+    parser.add_argument('--nested-containment', type=float,
+                        help='Experimental: drop boxes lying at least this fraction inside a larger box')
     args = parser.parse_args(argv)
     if args.save_patterns and args.fusion == 'reference':
         parser.error('--save-patterns requires a pattern-based fusion mode')
@@ -215,7 +223,11 @@ def run_baseline(argv=None):
     try:
         config = _configuration()
         config.update(device='cpu', seed=0, det_arch='db_resnet50', reco_arch='crnn_vgg16_bn',
-                      analyze_lfs=args.analyze_lfs, fusion=args.fusion, save_patterns=args.save_patterns)
+                      analyze_lfs=args.analyze_lfs, fusion=args.fusion, save_patterns=args.save_patterns,
+                      binarization=args.binarization, tesseract_lang=args.tesseract_lang,
+                      nested_containment=args.nested_containment)
+        if args.binarization == 'sauvola':
+            config.update(sauvola_window=args.sauvola_window, sauvola_k=args.sauvola_k)
         record.update(status='running', configuration=config, environment=_source_metadata())
         _save_record(run_dir, record)
         env = os.environ.copy()
@@ -225,6 +237,9 @@ def run_baseline(argv=None):
                    TEXTRON_PARAMS_FILE=str(run_dir / 'params/cage.pkl'),
                    TEXTRON_SAVE_PATTERNS=str(int(args.save_patterns)),
                    TEXTRON_FUSION=args.fusion, TEXTRON_ANALYZE_LFS='1' if args.analyze_lfs else '0',
+                   TEXTRON_BINARIZATION=args.binarization, TEXTRON_SAUVOLA_WINDOW=str(args.sauvola_window),
+                   TEXTRON_SAUVOLA_K=str(args.sauvola_k), TEXTRON_TESSERACT_LANG=args.tesseract_lang or '',
+                   TEXTRON_NESTED_CONTAINMENT='' if args.nested_containment is None else str(args.nested_containment),
                    TEXTRON_GROUND_TRUTH_AVAILABLE='0', TEXTRON_DEVICE='cpu',
                    CUDA_VISIBLE_DEVICES='',
                    DOCTR_CACHE_DIR=str(args.model_cache.resolve()),
